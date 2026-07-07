@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeri - LLDIKTI Wilayah IV</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="./components/shared.css" />
+  
+  <style>
+
+    /* LAYOUT GALERI */
+    .section-gallery { padding: 60px 0 100px; background: white; }
+    
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 24px; }
+    
+    .gallery-item { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; box-shadow: 0 12px 32px rgba(0,0,0,0.05); }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    
+    .gallery-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,42,153,0.8) 0%, transparent 60%); opacity: 0; transition: opacity 0.4s ease; display: flex; align-items: flex-end; padding: 24px; }
+    .gallery-overlay-text { color: white; transform: translateY(20px); transition: transform 0.4s ease; }
+    .gallery-overlay-text h4 { margin: 0 0 8px 0; font-size: 1.125rem; font-weight: 600; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+    .gallery-overlay-text p { margin: 0; font-size: .875rem; opacity: 0.9; }
+    
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-item:hover .gallery-overlay-text { transform: translateY(0); }
+    
+    /* PAGINATION */
+    .pagination { display: flex; justify-content: center; gap: 8px; margin-top: 60px; }
+    .page-item { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid #E5E7EB; color: var(--gray-6); font-weight: 600; text-decoration: none; transition: all 0.3s; background: white; box-shadow: 0 4px 12px rgba(0,0,0,0.02); }
+    .page-item:hover { background: #F4F7FF; color: var(--blue); border-color: var(--blue); }
+    .page-item.active { background: var(--blue); color: white; border-color: var(--blue); box-shadow: 0 8px 16px rgba(8,42,153,0.2); }
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- PAGE HERO -->
+  <div id="page-hero-placeholder"
+    data-title="GALERI <span>FOTO</span>"
+    data-subtitle="Dokumentasi foto kegiatan LLDIKTI Wilayah IV"
+    data-breadcrumb='[{"label":"Publikasi"},{"label":"Galeri"}]'>
+  </div>
+
+  <section class="section-gallery">
+    <div class="section-inner">
+      
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&q=80&w=800" alt="Galeri 1" loading="lazy">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-text">
+              <h4>Peserta Seminar Nasional</h4>
+              <p>Bandung, 12 Juni 2026</p>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800" alt="Galeri 2" loading="lazy">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-text">
+              <h4>Bimbingan Teknis Dosen</h4>
+              <p>Bogor, 10 Juni 2026</p>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80&w=800" alt="Galeri 3" loading="lazy">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-text">
+              <h4>Acara Pemberian Penghargaan</h4>
+              <p>Bekasi, 5 Juni 2026</p>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=800" alt="Galeri 4" loading="lazy">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-text">
+              <h4>Kegiatan Mahasiswa Berprestasi</h4>
+              <p>Depok, 2 Juni 2026</p>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80&w=800" alt="Galeri 5" loading="lazy">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-text">
+              <h4>Kunjungan Lapangan</h4>
+              <p>Tangerang, 28 Mei 2026</p>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=800" alt="Galeri 6" loading="lazy">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-text">
+              <h4>Penampilan Kesenian Tradisional</h4>
+              <p>Cirebon, 20 Mei 2026</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination">
+        <a href="#" class="page-item"><i class="fas fa-chevron-left"></i></a>
+        <a href="#" class="page-item active">1</a>
+        <a href="#" class="page-item">2</a>
+        <a href="#" class="page-item">3</a>
+        <a href="#" class="page-item"><i class="fas fa-chevron-right"></i></a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div id="footer-placeholder"></div>
+
+  <!-- JavaScript -->
+  <script src="./components/shared.js"></script>
+</body>
+</html>

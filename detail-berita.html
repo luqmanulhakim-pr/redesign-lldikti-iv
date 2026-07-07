@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inovasi Akademik untuk Membangun Daya Saing - LLDIKTI Wilayah IV</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="./components/shared.css" />
+  
+  <style>
+    /* BREADCRUMB HEADER (No massive hero banner) */
+    .article-header-bg { background: #FAFCFF; padding: 120px 0 40px; border-bottom: 1px solid #E5E7EB; }
+    .breadcrumb-dark { display: flex; align-items: center; gap: 12px; font-size: .875rem; color: var(--gray-5); margin-bottom: 24px; }
+    .breadcrumb-dark a { color: var(--blue); text-decoration: none; transition: color .2s; font-weight: 500; }
+    .breadcrumb-dark a:hover { color: var(--yellow); }
+    .breadcrumb-dark .current { color: var(--gray-6); }
+
+    /* ARTICLE CONTAINER */
+    .section-article { padding: 60px 0 100px; background: white; }
+    .article-container { max-width: 840px; margin: 0 auto; }
+    
+    /* ARTICLE HEADER */
+    .article-badge { display: inline-block; padding: 6px 14px; background: rgba(8,42,153,0.1); color: var(--blue); border-radius: 8px; font-size: .75rem; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 16px; }
+    .article-title { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; color: var(--gray-8); line-height: 1.3; margin: 0 0 24px 0; letter-spacing: -0.5px; }
+    .article-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; padding-bottom: 32px; border-bottom: 1px solid #E5E7EB; margin-bottom: 40px; }
+    .meta-item { display: flex; align-items: center; gap: 8px; color: var(--gray-5); font-size: .9375rem; }
+    .meta-item i { color: var(--blue); }
+    .meta-author-img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+    
+    /* ARTICLE MEDIA */
+    .article-cover { width: 100%; border-radius: 20px; overflow: hidden; margin-bottom: 40px; box-shadow: 0 20px 40px rgba(0,0,0,0.06); }
+    .article-cover img { width: 100%; height: auto; display: block; }
+    .article-caption { text-align: center; font-size: .875rem; color: var(--gray-5); margin-top: 12px; font-style: italic; }
+
+    /* ARTICLE CONTENT */
+    .article-content { font-size: 1.125rem; color: var(--gray-7); line-height: 1.8; }
+    .article-content p { margin-bottom: 24px; text-align: justify; }
+    .article-content h2 { font-size: 1.75rem; font-weight: 700; color: var(--blue); margin: 40px 0 20px; }
+    .article-content h3 { font-size: 1.35rem; font-weight: 600; color: var(--gray-8); margin: 32px 0 16px; }
+    .article-content ul, .article-content ol { margin-bottom: 24px; padding-left: 24px; }
+    .article-content li { margin-bottom: 12px; }
+    .article-content blockquote { padding: 24px; background: #F4F7FF; border-left: 4px solid var(--yellow); margin: 32px 0; font-size: 1.25rem; font-style: italic; color: var(--blue); font-weight: 500; border-radius: 0 12px 12px 0; }
+    
+    /* ARTICLE FOOTER */
+    .article-footer { margin-top: 60px; padding-top: 40px; border-top: 1px solid #E5E7EB; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+    .article-tags { display: flex; gap: 12px; flex-wrap: wrap; }
+    .article-tags a { padding: 8px 16px; background: #F3F4F6; color: var(--gray-6); font-size: .875rem; font-weight: 500; border-radius: 8px; text-decoration: none; transition: all 0.3s; }
+    .article-tags a:hover { background: var(--blue); color: white; }
+    
+    .article-share { display: flex; align-items: center; gap: 12px; }
+    .article-share span { font-weight: 600; color: var(--gray-6); font-size: .9375rem; margin-right: 8px; }
+    .share-btn { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: white; border: 1px solid #E5E7EB; color: var(--gray-6); text-decoration: none; transition: all 0.3s; }
+    .share-btn:hover { background: var(--blue); color: white; border-color: var(--blue); transform: translateY(-3px); }
+    .share-btn.wa:hover { background: #25D366; border-color: #25D366; }
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- BREADCRUMB HEADER -->
+  <div class="article-header-bg">
+    <div class="section-inner">
+      <div class="breadcrumb-dark">
+        <a href="./index.html"><i class="fas fa-home"></i></a>
+        <i class="fas fa-chevron-right"></i>
+        <a href="./berita.html">Publikasi</a>
+        <i class="fas fa-chevron-right"></i>
+        <a href="./berita.html">Berita</a>
+        <i class="fas fa-chevron-right"></i>
+        <span class="current">Inovasi Akademik...</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section-article">
+    <div class="section-inner">
+      <div class="article-container">
+        
+        <!-- HEADER -->
+        <span class="article-badge">BERITA / AKADEMIK</span>
+        <h1 class="article-title">Inovasi Akademik untuk Membangun Daya Saing Berkelanjutan di Era Digital</h1>
+        
+        <div class="article-meta">
+          <div class="meta-item">
+            <img src="https://ui-avatars.com/api/?name=Nandini+Kharisma&background=F3F4F6&color=082A99" alt="Author" class="meta-author-img">
+            <span><strong>Nandini Kharisma Putri</strong></span>
+          </div>
+          <div class="meta-item">
+            <i class="fas fa-calendar-alt"></i>
+            <span>18 Juni 2026</span>
+          </div>
+          <div class="meta-item">
+            <i class="fas fa-clock"></i>
+            <span>5 Menit Membaca</span>
+          </div>
+          <div class="meta-item">
+            <i class="fas fa-eye"></i>
+            <span>1.2K Tayangan</span>
+          </div>
+        </div>
+
+        <!-- MEDIA -->
+        <div class="article-cover">
+          <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?auto=format&fit=crop&q=80&w=1200" alt="Inovasi Akademik">
+        </div>
+        <p class="article-caption">Dokumentasi kegiatan rapat pimpinan LLDIKTI Wilayah IV Jawa Barat dan Banten terkait strategi akademik berkelanjutan.</p>
+
+        <!-- CONTENT -->
+        <div class="article-content">
+          <p><strong>BANDUNG, LLDIKTI4</strong> – Lembaga Layanan Pendidikan Tinggi (LLDIKTI) Wilayah IV Jawa Barat dan Banten kembali menggelar rapat strategis guna membahas pengembangan dan inovasi akademik di kalangan Perguruan Tinggi Swasta (PTS). Kegiatan ini mengusung tema <em>"Membangun Daya Saing Berkelanjutan di Era Digital"</em> yang selaras dengan kebijakan Kampus Merdeka.</p>
+
+          <p>Dalam sambutannya, Kepala LLDIKTI Wilayah IV, Dr. Lukman, S.T., M.Hum., menekankan pentingnya adaptasi perguruan tinggi terhadap perubahan teknologi yang masif. Beliau menyampaikan bahwa institusi pendidikan tinggi harus mampu menjadi pelopor inovasi, bukan sekadar pengikut tren.</p>
+
+          <blockquote>
+            "Perguruan tinggi yang tidak berani mengambil risiko untuk berinovasi hari ini, akan tertinggal jauh di masa depan. Kita harus bertransformasi dari sekadar 'mencetak lulusan' menjadi 'mencetak kreator' yang siap menghadapi tantangan global."
+          </blockquote>
+
+          <h2>Fokus Pada Riset Berdampak</h2>
+          <p>Salah satu poin utama yang disoroti dalam acara ini adalah peningkatan kualitas riset dosen. LLDIKTI IV mendorong agar riset tidak hanya berhenti pada publikasi jurnal, tetapi hilirisasi yang berdampak langsung pada pemecahan masalah di masyarakat dan industri.</p>
+
+          <p>Beberapa langkah konkrit yang akan segera diimplementasikan meliputi:</p>
+          <ul>
+            <li>Pemberian insentif bagi kolaborasi riset lintas universitas dan industri.</li>
+            <li>Pendampingan intensif untuk peningkatan akreditasi jurnal internal perguruan tinggi.</li>
+            <li>Fasilitasi program <em>matching fund</em> untuk mempertemukan inovator kampus dengan investor.</li>
+          </ul>
+
+          <h2>Pemanfaatan Teknologi Terintegrasi</h2>
+          <p>Selain riset, digitalisasi layanan pendidikan juga menjadi topik hangat. Para pimpinan PTS yang hadir sepakat bahwa sistem administrasi akademik yang berbasis *cloud* dan *Artificial Intelligence* (AI) sangat diperlukan untuk mempercepat layanan bagi mahasiswa.</p>
+          
+          <p>Acara ini ditutup dengan penandatanganan komitmen bersama antara puluhan pimpinan PTS untuk terus bersinergi membangun ekosistem akademik yang sehat, kompetitif, dan relevan dengan kebutuhan zaman.</p>
+        </div>
+
+        <!-- FOOTER & SHARE -->
+        <div class="article-footer">
+          <div class="article-tags">
+            <a href="#">#Akademik</a>
+            <a href="#">#Inovasi</a>
+            <a href="#">#KampusMerdeka</a>
+            <a href="#">#LLDIKTI4</a>
+          </div>
+          
+          <div class="article-share">
+            <span>Bagikan: </span>
+            <a href="#" class="share-btn wa" title="Bagikan ke WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" class="share-btn" title="Bagikan ke Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="share-btn" title="Bagikan ke Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="share-btn" title="Salin Tautan"><i class="fas fa-link"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div id="footer-placeholder"></div>
+
+  <!-- JavaScript -->
+  <script src="./components/shared.js"></script>
+</body>
+</html>

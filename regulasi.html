@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regulasi & Produk Hukum - LLDIKTI Wilayah IV</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="./components/shared.css" />
+  
+  <style>
+
+    /* LAYOUT REGULASI */
+    .section-regulasi { padding: 80px 0 100px; background: #FAFCFF; }
+    .regulasi-main { max-width: 1000px; margin: 0 auto; background: white; border-radius: 24px; box-shadow: 0 16px 40px rgba(8,42,153,.04); border: 1px solid rgba(8,42,153,.06); padding: 40px; }
+    @media (max-width: 768px) { .regulasi-main { padding: 24px; } }
+
+    .header-controls { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; gap: 20px; flex-wrap: wrap; }
+    .header-controls h2 { margin: 0; font-size: 1.75rem; font-weight: 800; color: var(--blue); }
+    .search-box { position: relative; flex: 1; max-width: 400px; }
+    .search-box input { width: 100%; padding: 12px 20px 12px 48px; border-radius: 12px; border: 1px solid #E5E7EB; font-family: 'Poppins', sans-serif; font-size: .9375rem; outline: none; transition: all 0.3s; }
+    .search-box input:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(8,42,153,0.1); }
+    .search-box i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--gray-4); }
+
+    /* LIST TABLE DESIGN */
+    .doc-list { display: flex; flex-direction: column; gap: 16px; }
+    .doc-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px; border-radius: 16px; border: 1px solid #E5E7EB; background: white; transition: all 0.3s; position: relative; overflow: hidden; }
+    .doc-row::before { content: ''; position: absolute; left: 0; top: 0; width: 4px; height: 100%; background: var(--yellow); transform: scaleY(0); transition: transform 0.3s; }
+    .doc-row:hover { border-color: var(--blue); box-shadow: 0 12px 32px rgba(8,42,153,0.06); transform: translateX(8px); }
+    .doc-row:hover::before { transform: scaleY(1); }
+    
+    .doc-main-info { display: flex; align-items: flex-start; gap: 20px; flex: 1; }
+    .doc-icon { width: 56px; height: 56px; border-radius: 12px; background: rgba(8, 42, 153, 0.05); color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 1.75rem; flex-shrink: 0; position: relative; }
+    .doc-icon i.fa-file-pdf { color: #EF4444; background: rgba(239, 68, 68, 0.1); border-radius: 12px; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+    
+    .doc-content h3 { margin: 0 0 8px 0; font-size: 1.125rem; font-weight: 700; color: var(--gray-8); line-height: 1.4; transition: color 0.3s; }
+    .doc-row:hover .doc-content h3 { color: var(--blue); }
+    .doc-meta { display: flex; align-items: center; gap: 24px; font-size: .875rem; color: var(--gray-5); flex-wrap: wrap; }
+    .doc-meta span { display: flex; align-items: center; gap: 8px; }
+    .doc-meta span i { color: var(--yellow); }
+
+    .doc-actions { flex-shrink: 0; display: flex; gap: 12px; }
+    .btn-detail { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: #F4F7FF; color: var(--blue); transition: all 0.3s; text-decoration: none; }
+    .btn-detail:hover { background: var(--blue); color: white; }
+    .btn-download { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: var(--blue); color: white; font-size: .875rem; font-weight: 600; border-radius: 12px; text-decoration: none; transition: all 0.3s; }
+    .btn-download:hover { background: var(--yellow); color: var(--blue); box-shadow: 0 8px 16px rgba(255,185,76,0.3); transform: translateY(-2px); }
+
+    @media (max-width: 640px) {
+      .doc-row { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .doc-actions { width: 100%; display: grid; grid-template-columns: 1fr; }
+      .btn-detail { display: none; }
+      .btn-download { width: 100%; justify-content: center; }
+    }
+    
+    .pagination { display: flex; justify-content: center; gap: 8px; margin-top: 40px; }
+    .page-item { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid #E5E7EB; color: var(--gray-6); font-weight: 600; text-decoration: none; transition: all 0.3s; }
+    .page-item:hover { background: #F4F7FF; color: var(--blue); border-color: var(--blue); }
+    .page-item.active { background: var(--blue); color: white; border-color: var(--blue); box-shadow: 0 8px 16px rgba(8,42,153,0.2); }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- PAGE HERO -->
+  <div id="page-hero-placeholder"
+    data-title="PRODUK <span>HUKUM</span>"
+    data-subtitle="Surat Edaran dan Regulasi Pendidikan Tinggi"
+    data-breadcrumb='[{"label":"Layanan Publik"},{"label":"Produk Hukum"}]'>
+  </div>
+
+  <section class="section-regulasi">
+    <div class="section-inner">
+      <div class="regulasi-main">
+        
+        <div class="header-controls">
+          <h2>Surat Edaran Terbaru</h2>
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Cari nomor atau judul surat edaran...">
+          </div>
+        </div>
+
+        <div class="doc-list">
+          <!-- DOC 1 -->
+          <div class="doc-row">
+            <div class="doc-main-info">
+              <div class="doc-icon"><i class="fas fa-file-pdf"></i></div>
+              <div class="doc-content">
+                <h3>Surat Edaran Nomor 16 Tahun 2024 Tentang Penggunaan Format Naskah Dinas Pada Masa Transisi</h3>
+                <div class="doc-meta">
+                  <span><i class="fas fa-calendar-check"></i> 13 November 2024</span>
+                  <span><i class="fas fa-hdd"></i> 6.11 MB</span>
+                  <span><i class="fas fa-download"></i> 117x Diunduh</span>
+                </div>
+              </div>
+            </div>
+            <div class="doc-actions">
+              <a href="#" class="btn-detail" title="Lihat Detail"><i class="fas fa-eye"></i></a>
+              <a href="#" class="btn-download"><i class="fas fa-arrow-down"></i> Unduh File</a>
+            </div>
+          </div>
+
+          <!-- DOC 2 -->
+          <div class="doc-row">
+            <div class="doc-main-info">
+              <div class="doc-icon"><i class="fas fa-file-pdf"></i></div>
+              <div class="doc-content">
+                <h3>Surat Edaran Nomor 15 Tahun 2024 Tentang Pedoman Pelaksanaan Penjaminan Mutu Perguruan Tinggi</h3>
+                <div class="doc-meta">
+                  <span><i class="fas fa-calendar-check"></i> 05 Oktober 2024</span>
+                  <span><i class="fas fa-hdd"></i> 4.20 MB</span>
+                  <span><i class="fas fa-download"></i> 342x Diunduh</span>
+                </div>
+              </div>
+            </div>
+            <div class="doc-actions">
+              <a href="#" class="btn-detail" title="Lihat Detail"><i class="fas fa-eye"></i></a>
+              <a href="#" class="btn-download"><i class="fas fa-arrow-down"></i> Unduh File</a>
+            </div>
+          </div>
+          
+          <!-- DOC 3 -->
+          <div class="doc-row">
+            <div class="doc-main-info">
+              <div class="doc-icon"><i class="fas fa-file-pdf"></i></div>
+              <div class="doc-content">
+                <h3>Surat Edaran Nomor 12 Tahun 2024 Tentang Batas Akhir Pelaporan PDDIKTI Semester Ganjil 2023/2024</h3>
+                <div class="doc-meta">
+                  <span><i class="fas fa-calendar-check"></i> 22 Agustus 2024</span>
+                  <span><i class="fas fa-hdd"></i> 1.50 MB</span>
+                  <span><i class="fas fa-download"></i> 891x Diunduh</span>
+                </div>
+              </div>
+            </div>
+            <div class="doc-actions">
+              <a href="#" class="btn-detail" title="Lihat Detail"><i class="fas fa-eye"></i></a>
+              <a href="#" class="btn-download"><i class="fas fa-arrow-down"></i> Unduh File</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pagination">
+          <a href="#" class="page-item"><i class="fas fa-chevron-left"></i></a>
+          <a href="#" class="page-item active">1</a>
+          <a href="#" class="page-item">2</a>
+          <a href="#" class="page-item">3</a>
+          <span class="page-item" style="border:none; pointer-events:none;">...</span>
+          <a href="#" class="page-item">14</a>
+          <a href="#" class="page-item"><i class="fas fa-chevron-right"></i></a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div id="footer-placeholder"></div>
+
+  <!-- JavaScript -->
+  <script src="./components/shared.js"></script>
+</body>
+</html>

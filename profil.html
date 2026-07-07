@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil LLDIKTI Wilayah IV â€“ Lembaga Layanan Pendidikan Tinggi</title>
+  <meta name="description" content="Profil resmi Lembaga Layanan Pendidikan Tinggi (LLDIKTI) Wilayah IV Jawa Barat dan Banten. Sejarah, fungsi, tugas, dan struktur organisasi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="./components/shared.css" />
+  <style>
+    /* â”€â”€ Page-specific: Profil â”€â”€ */
+
+        /* SAMBUTAN & SEJARAH */
+    .section-profil { padding: 100px 0; background: linear-gradient(180deg, #fff 0%, #FAFCFF 100%); }
+    .profil-grid { display: grid; grid-template-columns: 340px 1fr; gap: 72px; align-items: start }
+    @media (max-width: 900px) { .profil-grid { grid-template-columns: 1fr; gap: 48px; } }
+    
+    .profil-img-wrap { 
+      position: relative; 
+      border-radius: 28px; 
+      overflow: hidden; 
+      box-shadow: 0 24px 48px rgba(8,42,153,.08), inset 0 0 0 1px rgba(255,255,255,0.5); 
+      text-align: center; 
+      background: linear-gradient(135deg, var(--blue-l) 0%, #E2EEFF 100%); 
+      padding-top: 30px; 
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .profil-img-wrap:hover { transform: translateY(-10px); box-shadow: 0 32px 64px rgba(8,42,153,.15); }
+    .profil-img-wrap::before {
+      content: ''; position: absolute; top: -50px; right: -50px; width: 150px; height: 150px;
+      background: radial-gradient(circle, rgba(255,185,76,0.4) 0%, transparent 70%); border-radius: 50%; z-index: 0;
+    }
+    .profil-img-wrap img { width: 100%; height: auto; object-fit: cover; display: block; position: relative; z-index: 1; border-bottom: 6px solid var(--yellow); filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1)); }
+    
+    .profil-img-badge { 
+      position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); width: 85%;
+      background: rgba(8,42,153,.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      color: white; padding: 16px 20px; font-size: .8125rem; font-weight: 600; line-height: 1.4; 
+      border-radius: 16px; border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 10px 30px rgba(0,0,0,0.2); z-index: 2;
+    }
+    .profil-img-badge span { display: block; font-size: 1.05rem; font-weight: 800; color: var(--yellow); margin-bottom: 4px; letter-spacing: -0.3px; }
+    
+    .profil-text h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 800; color: var(--blue); line-height: 1.2; margin-bottom: 24px; letter-spacing: -1px; }
+    .profil-text h2 span { color: var(--yellow); position: relative; display: inline-block; }
+    .profil-text h2 span::after { content:''; position:absolute; bottom:4px; left:0; width:100%; height:8px; background:rgba(255,185,76,0.3); z-index:-1; border-radius:4px; }
+    
+    .sambutan-card {
+      background: white; border-radius: 20px; padding: 40px; box-shadow: 0 16px 40px rgba(8,42,153,.06);
+      border: 1px solid rgba(8,42,153,.08); position: relative; z-index: 1; transition: transform 0.4s ease, box-shadow 0.4s ease;
+      margin-top: 20px;
+    }
+    .sambutan-card:hover { transform: translateY(-5px); box-shadow: 0 24px 48px rgba(8,42,153,.12); }
+    .sambutan-card::before { content: '\f10d'; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; top: -15px; left: 30px; font-size: 4rem; color: var(--yellow); opacity: 0.2; z-index: -1; }
+    .sambutan-card p { font-size: 1rem; color: var(--gray-6); line-height: 1.8; margin-bottom: 18px; text-align: justify; }
+    .sambutan-card p:nth-of-type(1) { font-size: 1.125rem; color: var(--blue); font-weight: 600; margin-bottom: 24px; display: inline-block; border-bottom: 2px solid var(--yellow); padding-bottom: 4px; }
+
+    /* SEJARAH */
+    .section-sejarah { padding: 100px 0; background: #F4F7FF; position: relative; overflow: hidden; }
+    .section-sejarah::before { content:''; position:absolute; top:0; left:0; width:100%; height:100%; background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(8,42,153,0.03)" stroke-width="2"/></svg>') center/cover; }
+    
+    .sejarah-container { display: flex; flex-direction: column; gap: 40px; position: relative; z-index: 1; }
+    
+    .sejarah-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    @media (max-width: 768px) { .sejarah-gallery { grid-template-columns: 1fr; } }
+    .sejarah-gallery img { width: 100%; height: 240px; object-fit: cover; border-radius: 20px; box-shadow: 0 12px 32px rgba(8,42,153,.08); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer; }
+    .sejarah-gallery img:hover { transform: translateY(-8px) scale(1.02); z-index: 10; position: relative; box-shadow: 0 20px 40px rgba(8,42,153,.15); }
+
+    .sejarah-timeline { display: flex; flex-direction: column; gap: 20px; }
+    .sej-card { 
+      background: white; border-radius: 16px; padding: 32px; box-shadow: 0 8px 24px rgba(8,42,153,.04); 
+      border-left: 6px solid var(--yellow); position: relative; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: flex; gap: 32px; align-items: flex-start; cursor: default;
+    }
+    .sej-card:hover { transform: translateX(12px) scale(1.01); box-shadow: 0 16px 40px rgba(8,42,153,.1); border-left-color: var(--blue); }
+    .sej-year { font-size: 1.75rem; font-weight: 900; color: var(--blue); background: var(--blue-l); padding: 12px 24px; border-radius: 12px; flex-shrink: 0; }
+    .sej-card p { font-size: 1rem; color: var(--gray-6); line-height: 1.8; margin: 0; text-align: justify; }
+    @media (max-width: 768px) { .sej-card { flex-direction: column; gap: 16px; padding: 24px; } .sej-year { font-size: 1.25rem; padding: 8px 16px; } }
+
+    /* TUPOKSI */
+    .section-tupoksi { padding: 100px 0; background: #FAFCFF; }
+    
+    .tupoksi-container { display: flex; flex-direction: column; gap: 40px; }
+    
+    .tugas-banner { 
+      background: linear-gradient(135deg, var(--blue) 0%, #1a3c9e 100%); color: white; 
+      border-radius: 20px; padding: 32px 40px; display: flex; align-items: center; gap: 24px;
+      box-shadow: 0 16px 40px rgba(8,42,153,0.15); position: relative; overflow: hidden;
+    }
+    .tugas-banner::after {
+      content: '\f140'; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; right: -20px; bottom: -40px; font-size: 10rem; opacity: 0.05; color: white;
+    }
+    .tugas-banner-icon { width: 64px; height: 64px; flex-shrink: 0; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.75rem; color: var(--yellow); position: relative; z-index: 2; }
+    .tugas-banner-text { position: relative; z-index: 2; }
+    .tugas-banner-text h3 { font-size: 1rem; color: var(--yellow); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; font-weight: 700; }
+    .tugas-banner-text p { font-size: 1.25rem; font-weight: 600; line-height: 1.5; margin: 0; }
+    @media (max-width: 768px) { .tugas-banner { flex-direction: column; text-align: center; padding: 32px 24px; } }
+
+    .fungsi-title { font-size: 1.125rem; color: var(--blue); font-weight: 700; text-align: center; margin-bottom: -10px; }
+    
+    .fungsi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px }
+    .fungsi-card { 
+      display: flex; align-items: flex-start; gap: 18px; padding: 24px; background: white; 
+      border-radius: 16px; border: 1px solid #E5E7EB; transition: all .3s; position: relative; overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+    .fungsi-card::before { content:''; position:absolute; left:0; top:0; width:4px; height:100%; background:var(--yellow); transform:scaleY(0); transition:transform 0.3s; transform-origin:bottom; }
+    .fungsi-card:hover { transform: translateY(-5px); box-shadow: 0 16px 32px rgba(8,42,153,.08); border-color: rgba(8,42,153,.1); }
+    .fungsi-card:hover::before { transform:scaleY(1); }
+    
+    .fungsi-letter { 
+      width: 48px; height: 48px; flex-shrink: 0; background: var(--blue-l); color: var(--blue); 
+      border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.125rem; 
+      font-weight: 800; transition: all .3s; 
+    }
+    .fungsi-card:hover .fungsi-letter { background: var(--blue); color: white; transform: rotate(-5deg) scale(1.1); box-shadow: 0 8px 16px rgba(8,42,153,0.2); }
+    .fungsi-card p { font-size: .9375rem; color: var(--gray-6); line-height: 1.6; margin: 0; font-weight: 500; }
+
+    /* STRUKTUR */
+    .section-struktur { padding: 100px 0; background: #fff }
+    .struktur-wrap { 
+      background: white; border-radius: 24px; padding: 32px; box-shadow: 0 12px 40px rgba(8,42,153,.08); 
+      border: 1px solid rgba(8,42,153,.06); text-align: center; cursor: zoom-in; position: relative; overflow: hidden;
+    }
+    .struktur-wrap img { max-width: 100%; border-radius: 16px; transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1); }
+    .struktur-overlay {
+      position: absolute; inset: 0; background: rgba(8,42,153,0.4); backdrop-filter: blur(4px); 
+      display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s;
+      border-radius: 24px; pointer-events: none;
+    }
+    .struktur-wrap:hover .struktur-overlay { opacity: 1; }
+    .struktur-wrap:hover img { transform: scale(1.03); }
+    .struktur-overlay-btn { background: white; color: var(--blue); padding: 12px 24px; border-radius: 50px; font-weight: 700; font-size: 1rem; box-shadow: 0 10px 20px rgba(0,0,0,0.2); transform: translateY(20px); transition: transform 0.3s; }
+    .struktur-wrap:hover .struktur-overlay-btn { transform: translateY(0); }
+    
+    .struktur-hint { text-align: center; margin-top: 20px; font-size: .875rem; color: var(--gray-5); font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    
+    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 32px; opacity: 0; pointer-events: none; transition: opacity .4s ease; }
+    .lightbox.show { opacity: 1; pointer-events: auto }
+    .lightbox img { max-width: 90vw; max-height: 85vh; border-radius: 16px; object-fit: contain; transform: scale(0.95); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+    .lightbox.show img { transform: scale(1); }
+    .lb-close { position: absolute; top: 24px; right: 32px; width: 48px; height: 48px; background: rgba(255,255,255,.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; cursor: pointer; transition: all .2s; border: 1px solid rgba(255,255,255,0.2); }
+    .lb-close:hover { background: var(--yellow); color: var(--blue); transform: rotate(90deg); border-color: transparent; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar dimuat oleh shared.js -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- PAGE HERO -->
+  <div id="page-hero-placeholder"
+    data-title="PROFIL <span>LLDIKTI</span> Wilayah IV"
+    data-subtitle="Lembaga Layanan Pendidikan Tinggi &middot; Jawa Barat &amp; Banten"
+    data-breadcrumb='[{"label":"Profil LLDIKTI"}]'>
+  </div>
+
+  <!-- SAMBUTAN KEPALA -->
+  <section class="section-profil">
+    <div class="section-inner">
+      <div class="profil-grid">
+        <div class="profil-img-wrap">
+          <img src="assets/pimpinanLLDIKTI.png"
+               alt="Dr. Lukman, S.T., M.Hum."
+               onerror="this.src='https://ui-avatars.com/api/?name=Lukman&size=512&background=082A99&color=fff'">
+          <div class="profil-img-badge">
+            <span>Dr. Lukman, S.T., M.Hum.</span>
+            Kepala LLDIKTI Wilayah IV
+          </div>
+        </div>
+        <div class="profil-text">
+          <div class="badge-kalem">Pimpinan</div>
+          <h2 style="margin-top:12px;">Sambutan Kepala <span>LLDIKTI</span><br>Wilayah IV</h2>
+          <div class="sambutan-card">
+            <p><strong>Salam Sejahtera Rencang LLDIKTI IV</strong></p>
+            <p>Selamat datang di website LLDIKTI Wilayah IV. Kami menghadirkan website ini sebagai salah satu upaya dalam meningkatkan kualitas layanan publik serta mendukung peningkatan mutu penyelenggaraan pendidikan tinggi pada wilayah Jawa Barat dan Banten.</p>
+            <p>Menawarkan kemudahan serta menghadirkan berbagai informasi penting yang dapat dijelajahi dimanapun dan kapanpun. Mulai dari layanan, publikasi berita, informasi publik, hingga Program Kampus Berdampak dan kanal pengaduan, semuanya dapat diakses dengan mudah melalui tautan https://lldikti4.kemdiktisaintek.go.id.</p>
+            <p>Kami berharap website ini dapat menjadi sumber informasi yang bermanfaat bagi semua pihak, baik mahasiswa, dosen, tenaga kependidikan, dan masyarakat umum.</p>
+            <p>Menyadari masih banyaknya kekurangan pada website LLDIKTI Wilayah IV ini. Oleh karena itu, kami sangat terbuka terhadap kritik dan saran yang membangun demi meningkatkan kualitas informasi dan layanan secara online.</p>
+            <p>Sebagai penutup, kami mengucapkan terima kasih kepada Rencang LLDIKTI IV atas kunjungannya ke website ini. Selamat menjelajahi setiap halaman dan semoga mendapatkan manfaat dari informasi yang tersedia.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEJARAH -->
+  <section class="section-sejarah">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="badge-kalem">Latar Belakang</div>
+        <h2 class="section-title">Sejarah Kami</h2>
+        <div class="section-line"></div>
+      </div>
+                  <div class="sejarah-container">
+        <div class="sejarah-timeline">
+          <div class="sej-card">
+            <span class="sej-year">1968</span>
+            <p>Sejarah LLDIKTI (awalnya bernama KOPERTIS) diawali dengan Surat Keputusan Menteri Pendidikan dan Kebudayaan Republik Indonesia Nomor 1/PK/1968. Ini menjadi dasar pembentukan Koordinator Perguruan Tinggi (KOPERTI) sebagai aparatur konsultatif dengan Kepala Kantor Perwakilan Pendidikan dan Kebudayaan setempat.</p>
+          </div>
+          <div class="sej-card">
+            <span class="sej-year">1975</span>
+            <p>Seiring bertambahnya pendirian perguruan tinggi swasta (PTS), Menteri Pendidikan dan Kebudayaan menerbitkan Keputusan No. 079/O/1975 tentang ruang lingkup kerja Koperti. Untuk meningkatkan pelayanan kepada PTS, maka KOPERTI secara resmi diubah menjadi Koordinasi Perguruan Tinggi Swasta (KOPERTIS).</p>
+          </div>
+          <div class="sej-card">
+            <span class="sej-year">1990</span>
+            <p>Berdasarkan SK Mendikbud No. 0135/O/1990, dilakukan penyesuaian organisasi dan tata kerja. Wilayah kerja KOPERTIS secara nasional diperluas dari 7 (tujuh) wilayah menjadi 12 (dua belas) wilayah kerja, yang terdiri atas 5 wilayah tipe A dan 7 wilayah tipe B.</p>
+          </div>
+          <div class="sej-card">
+            <span class="sej-year">2013</span>
+            <p>Melalui Peraturan Menteri No. 1 Tahun 2013 jo No. 42 Tahun 2013, wilayah kerja kembali bertambah menjadi empat belas wilayah dengan hadirnya Kopertis Wilayah XIII (Aceh) dan Kopertis Wilayah XIV (Papua).</p>
+          </div>
+          <div class="sej-card">
+            <span class="sej-year">2018</span>
+            <p>Sesuai amanat UU Nomor 12 Tahun 2012 tentang Pendidikan Tinggi dan Permenristekdikti Nomor 15 tahun 2018, KOPERTIS resmi bertransformasi menjadi Lembaga Layanan Pendidikan Tinggi (LLDIKTI). Sejak tahun 2024, LLDIKTI berada di bawah koordinasi Kementerian Pendidikan Tinggi, Sains, dan Teknologi (Kemdiktisaintek).</p>
+          </div>
+        </div>
+        <div class="sejarah-gallery">
+          <img src="assets/sejarah1.png" alt="Sejarah KOPERTIS 1" loading="lazy">
+          <img src="assets/sejarah2.png" alt="Sejarah KOPERTIS 2" loading="lazy">
+          <img src="assets/sejarah3.png" alt="Sejarah KOPERTIS 3" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- TUPOKSI -->
+  <section class="section-tupoksi">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="badge-kalem">Tupoksi</div>
+        <h2 class="section-title">Tugas dan Fungsi</h2>
+        <p class="section-subtitle">Berdasarkan Peraturan Menteri Pendidikan Tinggi, Sains, dan Teknologi Republik Indonesia Nomor 1 Tahun 2024</p>
+        <div class="section-line"></div>
+      </div>
+      
+      <div class="tupoksi-container">
+        <!-- TUGAS -->
+        <div class="tugas-banner">
+          <div class="tugas-banner-icon"><i class="fas fa-bullseye"></i></div>
+          <div class="tugas-banner-text">
+            <h3>Tugas Utama</h3>
+            <p>Melaksanakan fasilitasi peningkatan mutu penyelenggaraan pendidikan tinggi.</p>
+          </div>
+        </div>
+
+        <!-- FUNGSI -->
+        <h3 class="fungsi-title">Dalam melaksanakan tugas tersebut, LLDIKTI menyelenggarakan fungsi:</h3>
+        <div class="fungsi-grid">
+          <div class="fungsi-card"><div class="fungsi-letter">01</div><p>Pelaksanaan pemetaan mutu pendidikan tinggi</p></div>
+          <div class="fungsi-card"><div class="fungsi-letter">02</div><p>Pelaksanaan fasilitasi peningkatan mutu penyelenggaraan pendidikan tinggi</p></div>
+          <div class="fungsi-card"><div class="fungsi-letter">03</div><p>Pelaksanaan fasilitasi peningkatan mutu pengelolaan perguruan tinggi</p></div>
+          <div class="fungsi-card"><div class="fungsi-letter">04</div><p>Pelaksanaan fasilitasi kesiapan perguruan tinggi dalam penjaminan mutu eksternal</p></div>
+          <div class="fungsi-card"><div class="fungsi-letter">05</div><p>Pelaksanaan fasilitasi penilaian angka kredit pendidik dan tenaga kependidikan perguruan tinggi</p></div>
+          <div class="fungsi-card"><div class="fungsi-letter">06</div><p>Pelaksanaan fasilitasi pendirian perguruan tinggi dan pembentukan program studi</p></div>
+          <div class="fungsi-card"><div class="fungsi-letter">07</div><p>Pelaksanaan kerja sama</p></div>
+          <div class="fungsi-card"><div class="fungsi-letter">08</div><p>Pengelolaan data dan informasi perguruan tinggi</p></div>
+          <div class="fungsi-card"><div class="fungsi-letter">09</div><p>Pelaksanaan evaluasi dan pelaporan fasilitasi peningkatan mutu perguruan tinggi</p></div>
+          <div class="fungsi-card"><div class="fungsi-letter">10</div><p>Pelaksanaan administrasi</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRUKTUR ORGANISASI -->
+  <section class="section-struktur" id="struktur">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="badge-kalem">Kelembagaan</div>
+        <h2 class="section-title">Struktur Organisasi</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="struktur-wrap" id="struktur-wrap">
+        <img src="https://lldikti4.kemdiktisaintek.go.id/wp-content/uploads/2025/05/Struktur-Organisasi-LLDIKTI4-115-%C3%97-140-cm-7-1024x723.png"
+             alt="Struktur Organisasi LLDIKTI Wilayah IV" id="struktur-img" loading="lazy">
+      </div>
+      <p class="struktur-hint"><i class="fas fa-search-plus"></i> Klik gambar untuk memperbesar</p>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lb-close"><i class="fas fa-times"></i></button>
+    <img id="lb-img" src="" alt="Struktur Organisasi">
+  </div>
+
+  <!-- Footer dimuat oleh shared.js -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Shared component loader â€” WAJIB di setiap halaman -->
+  <script src="./components/shared.js" defer></script>
+  <script>
+    /* Page-specific JS: Tabs & Lightbox */
+    document.addEventListener('DOMContentLoaded', () => {
+      /* Tabs */
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('pane-' + btn.dataset.tab).classList.add('active');
+        });
+      });
+      /* Lightbox */
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      document.getElementById('struktur-wrap').addEventListener('click', () => {
+        lbImg.src = document.getElementById('struktur-img').src;
+        lightbox.classList.add('show');
+        document.body.style.overflow = 'hidden';
+      });
+      document.getElementById('lb-close').addEventListener('click', () => {
+        lightbox.classList.remove('show');
+        document.body.style.overflow = '';
+      });
+      lightbox.addEventListener('click', e => {
+        if (e.target === lightbox) { lightbox.classList.remove('show'); document.body.style.overflow = ''; }
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+

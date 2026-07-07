@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Standar & Prosedur - LLDIKTI Wilayah IV</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="./components/shared.css" />
+  
+  <style>
+
+    /* LAYOUT PROSEDUR */
+    .section-prosedur { padding: 60px 0 100px; background: #FAFCFF; }
+    .prosedur-container { display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: start; }
+    @media (max-width: 900px) { .prosedur-container { grid-template-columns: 1fr; gap: 32px; } }
+
+    /* SIDEBAR NAV */
+    .prosedur-sidebar { position: sticky; top: 100px; background: white; border-radius: 20px; box-shadow: 0 12px 32px rgba(8,42,153,.04); border: 1px solid rgba(8,42,153,.06); overflow: hidden; padding: 12px; }
+    .nav-btn { display: flex; align-items: center; gap: 16px; width: 100%; padding: 16px 20px; border: none; background: transparent; text-align: left; font-family: 'Poppins', sans-serif; font-size: .9375rem; font-weight: 600; color: var(--gray-6); border-radius: 12px; cursor: pointer; transition: all 0.3s; margin-bottom: 4px; }
+    .nav-btn:last-child { margin-bottom: 0; }
+    .nav-btn i { font-size: 1.125rem; color: var(--gray-4); transition: color 0.3s; width: 24px; text-align: center; }
+    
+    .nav-btn:hover { background: #F4F7FF; color: var(--blue); }
+    .nav-btn:hover i { color: var(--blue); }
+    
+    .nav-btn.active { background: var(--blue); color: white; box-shadow: 0 8px 16px rgba(8,42,153,0.15); }
+    .nav-btn.active i { color: var(--yellow); }
+
+    /* MAIN CONTENT AREA */
+    .prosedur-main { background: white; border-radius: 24px; box-shadow: 0 16px 40px rgba(8,42,153,.04); border: 1px solid rgba(8,42,153,.06); padding: 40px; min-height: 600px; }
+    @media (max-width: 768px) { .prosedur-main { padding: 24px; } }
+
+    .tab-content { display: none; animation: fadeIn 0.4s ease forwards; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .tab-header { margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid #E5E7EB; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .tab-title { font-size: 1.75rem; font-weight: 800; color: var(--blue); margin: 0 0 8px 0; }
+    .tab-subtitle { font-size: .9375rem; color: var(--gray-5); margin: 0; }
+
+    /* STANDAR PELAYANAN CONTENT */
+    .standar-card { display: flex; flex-direction: column; gap: 24px; margin-bottom: 32px; }
+    .standar-img-wrap { width: 100%; border-radius: 16px; overflow: hidden; border: 1px solid #E5E7EB; background: #F8FAFC; }
+    .standar-img-wrap img { width: 100%; height: auto; display: block; }
+    .standar-text p { font-size: 1rem; color: var(--gray-6); line-height: 1.8; text-align: justify; margin-bottom: 16px; }
+    
+    /* PDF VIEWER CONTAINER */
+    .pdf-viewer-wrap { width: 100%; height: 750px; border-radius: 16px; overflow: hidden; border: 1px solid #E5E7EB; background: #F4F7FF; display: flex; flex-direction: column; }
+    .pdf-toolbar { padding: 12px 20px; background: white; border-bottom: 1px solid #E5E7EB; display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+    .pdf-toolbar-info { display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--blue); font-size: .9375rem; }
+    .pdf-iframe { width: 100%; flex: 1; border: none; }
+    
+    .btn-download { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: var(--blue-l); color: var(--blue); font-size: .875rem; font-weight: 600; border-radius: 10px; text-decoration: none; transition: all 0.3s; }
+    .btn-download:hover { background: var(--blue); color: white; box-shadow: 0 8px 16px rgba(8,42,153,0.15); }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- PAGE HERO -->
+  <div id="page-hero-placeholder"
+    data-title="STANDAR <span>OPERASIONAL</span>"
+    data-subtitle="Buku panduan, prosedur, dan peta proses bisnis LLDIKTI Wilayah IV"
+    data-breadcrumb='[{"label":"Layanan Publik"},{"label":"Standar Prosedur"}]'>
+  </div>
+
+  <section class="section-prosedur">
+    <div class="section-inner">
+      <div class="prosedur-container">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <div class="prosedur-sidebar">
+          <button class="nav-btn active" data-target="standar">
+            <i class="fas fa-certificate"></i> Standar Pelayanan Publik
+          </button>
+          <button class="nav-btn" data-target="pos">
+            <i class="fas fa-book"></i> Prosedur Operasional Standar
+          </button>
+          <button class="nav-btn" data-target="peta">
+            <i class="fas fa-project-diagram"></i> Peta Proses Bisnis
+          </button>
+        </div>
+
+        <!-- MAIN CONTENT AREA -->
+        <div class="prosedur-main">
+          
+          <!-- TAB 1: STANDAR PELAYANAN PUBLIK -->
+          <div class="tab-content active" id="standar">
+            <div class="tab-header">
+              <div>
+                <h2 class="tab-title">Standar Pelayanan Publik</h2>
+                <p class="tab-subtitle">Komitmen kami dalam memberikan layanan publik yang transparan dan akuntabel.</p>
+              </div>
+            </div>
+            
+            <div class="standar-card">
+              <div class="standar-img-wrap">
+                <img src="https://ui-avatars.com/api/?name=Standar+Pelayanan&size=1000&background=082A99&color=fff&font-size=0.1" alt="Standar Pelayanan Publik" onerror="this.src='https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=1000'">
+              </div>
+              <div class="standar-text">
+                <p>Dalam rangka mewujudkan pelayanan publik yang prima, Lembaga Layanan Pendidikan Tinggi (LLDIKTI) Wilayah IV Jawa Barat dan Banten terus berupaya meningkatkan standar kualitas setiap jenis layanan. Dokumen Standar Pelayanan Publik (SPP) ini disusun sebagai pedoman operasional bagi seluruh pegawai dalam melaksanakan tugas, serta memberikan kepastian layanan bagi para pemangku kepentingan.</p>
+                <p>Penetapan Standar Pelayanan Publik ini telah disahkan melalui Keputusan Kepala LLDIKTI Wilayah IV dan selalu diperbarui secara berkala menyesuaikan dengan peraturan perundang-undangan terbaru dari Kementerian Pendidikan Tinggi, Sains, dan Teknologi.</p>
+              </div>
+            </div>
+
+            <div class="pdf-viewer-wrap" style="height: 600px;">
+              <div class="pdf-toolbar">
+                <div class="pdf-toolbar-info"><i class="fas fa-file-pdf" style="color:#EF4444;"></i> Dokumen Standar Pelayanan Publik 2024.pdf</div>
+                <a href="#" class="btn-download"><i class="fas fa-download"></i> Unduh PDF</a>
+              </div>
+              <iframe class="pdf-iframe" src="https://lldikti4.kemdikbud.go.id/wp-content/uploads/2023/12/SK-SPP-LLDIKTI-WILAYAH-IV-TAHUN-2023.pdf#toolbar=0" title="PDF Viewer"></iframe>
+            </div>
+          </div>
+
+          <!-- TAB 2: POS -->
+          <div class="tab-content" id="pos">
+            <div class="tab-header">
+              <div>
+                <h2 class="tab-title">Prosedur Operasional Standar (POS)</h2>
+                <p class="tab-subtitle">Buku panduan Prosedur Operasional Standar (POS) internal organisasi.</p>
+              </div>
+            </div>
+            
+            <div class="pdf-viewer-wrap">
+              <div class="pdf-toolbar">
+                <div class="pdf-toolbar-info"><i class="fas fa-file-pdf" style="color:#EF4444;"></i> Buku POS LLDIKTI Wilayah IV Tahun 2024.pdf</div>
+                <a href="#" class="btn-download"><i class="fas fa-external-link-alt"></i> Buka Penuh</a>
+              </div>
+              <!-- Menggunakan dummy URL yang aman untuk testing jika URL asli tidak bisa dimuat iframe -->
+              <iframe class="pdf-iframe" src="https://lldikti4.kemdikbud.go.id/wp-content/uploads/2024/05/BUKU-POS-LLDIKTI-WILAYAH-IV-TAHUN-2024.pdf#toolbar=0" title="Buku POS"></iframe>
+            </div>
+          </div>
+
+          <!-- TAB 3: Peta Proses Bisnis -->
+          <div class="tab-content" id="peta">
+            <div class="tab-header">
+              <div>
+                <h2 class="tab-title">Peta Proses Bisnis</h2>
+                <p class="tab-subtitle">Diagram relasi dan alur proses bisnis organisasi secara menyeluruh.</p>
+              </div>
+            </div>
+            
+            <div class="pdf-viewer-wrap">
+              <div class="pdf-toolbar">
+                <div class="pdf-toolbar-info"><i class="fas fa-file-pdf" style="color:#EF4444;"></i> Peta Proses Bisnis LLDIKTI IV.pdf</div>
+                <a href="#" class="btn-download"><i class="fas fa-external-link-alt"></i> Buka Penuh</a>
+              </div>
+              <iframe class="pdf-iframe" src="https://lldikti4.kemdikbud.go.id/wp-content/uploads/2023/10/PETA-PROSES-BISNIS-LLDIKTI-WILAYAH-IV-2023.pdf#toolbar=0" title="Peta Proses Bisnis"></iframe>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div id="footer-placeholder"></div>
+
+  <!-- JavaScript -->
+  <script src="./components/shared.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const navBtns = document.querySelectorAll('.nav-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      navBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          // Remove active class from all
+          navBtns.forEach(b => b.classList.remove('active'));
+          tabContents.forEach(c => c.classList.remove('active'));
+          
+          // Add active class to clicked button and corresponding tab
+          btn.classList.add('active');
+          const targetId = btn.getAttribute('data-target');
+          document.getElementById(targetId).classList.add('active');
+          
+          // Smooth scroll to top of main area on mobile
+          if(window.innerWidth < 900) {
+            document.querySelector('.prosedur-main').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+      
+      // Hash routing
+      const hash = window.location.hash.replace('#', '');
+      if(hash) {
+        const targetBtn = document.querySelector(`.nav-btn[data-target="${hash}"]`);
+        if(targetBtn) targetBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>

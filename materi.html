@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Materi Kegiatan - LLDIKTI Wilayah IV</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="./components/shared.css" />
+  
+  <style>
+
+    /* LAYOUT MATERI */
+    .section-materi { padding: 60px 0 100px; background: #FAFCFF; }
+    
+    /* TABLE CONTROLS */
+    .table-controls { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 20px; flex-wrap: wrap; background: white; padding: 24px; border-radius: 16px; border: 1px solid #E5E7EB; box-shadow: 0 8px 24px rgba(8,42,153,0.02); }
+    .display-length { display: flex; align-items: center; gap: 8px; font-size: .9375rem; color: var(--gray-6); }
+    .display-length select { padding: 8px 12px; border-radius: 8px; border: 1px solid #E5E7EB; font-family: 'Poppins', sans-serif; outline: none; background: #F8FAFC; cursor: pointer; }
+    .table-search { display: flex; align-items: center; gap: 12px; }
+    .table-search label { font-size: .9375rem; color: var(--gray-6); font-weight: 500; }
+    .table-search input { padding: 10px 16px; border-radius: 8px; border: 1px solid #E5E7EB; font-family: 'Poppins', sans-serif; outline: none; transition: all 0.3s; width: 260px; }
+    .table-search input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(8,42,153,0.1); }
+    
+    /* DATA TABLE */
+    .table-responsive { width: 100%; overflow-x: auto; background: white; border-radius: 16px; border: 1px solid #E5E7EB; box-shadow: 0 8px 24px rgba(8,42,153,0.02); }
+    .data-table { width: 100%; border-collapse: collapse; text-align: left; min-width: 800px; }
+    .data-table th { padding: 16px 24px; background: #F8FAFC; font-weight: 600; color: var(--gray-7); font-size: .9375rem; border-bottom: 2px solid #E5E7EB; cursor: pointer; position: relative; }
+    .data-table th::after { content: '\f0dc'; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; right: 16px; color: #CBD5E1; }
+    .data-table td { padding: 20px 24px; border-bottom: 1px solid #F0F0F0; font-size: .9375rem; color: var(--gray-6); vertical-align: top; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tbody tr:hover { background: #F4F7FF; }
+    
+    /* Document Cell */
+    .doc-cell { display: flex; gap: 16px; align-items: flex-start; }
+    .doc-icon { width: 40px; height: 48px; border-radius: 6px; background: #E5E7EB; display: flex; align-items: center; justify-content: center; flex-direction: column; font-size: .65rem; font-weight: 700; color: white; letter-spacing: 1px; flex-shrink: 0; box-shadow: inset 0 -4px 0 rgba(0,0,0,0.1); }
+    .doc-icon.pdf { background: #EF4444; }
+    .doc-icon.doc { background: #3B82F6; }
+    .doc-icon.rar { background: #8B5CF6; }
+    .doc-icon.ppt { background: #F97316; }
+    
+    .doc-info h4 { margin: 0 0 6px 0; font-size: 1.05rem; font-weight: 600; color: var(--blue); line-height: 1.4; }
+    .doc-info p { margin: 0; font-size: .8125rem; color: var(--gray-5); display: flex; align-items: center; gap: 6px; }
+    
+    /* Category Tag */
+    .cat-tag { display: inline-block; padding: 4px 10px; background: rgba(236,72,153,0.1); color: #EC4899; border-radius: 6px; font-size: .8125rem; font-weight: 500; margin-bottom: 4px; }
+    
+    /* Download Btn */
+    .btn-download { display: inline-block; padding: 10px 24px; background: var(--blue); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: .875rem; transition: all 0.3s; text-align: center; width: 100%; box-sizing: border-box; }
+    .btn-download:hover { background: #1a3c9e; box-shadow: 0 6px 12px rgba(8,42,153,0.2); transform: translateY(-2px); }
+    
+    /* PAGINATION */
+    .pagination { display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px; }
+    .page-item { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid #E5E7EB; color: var(--gray-6); font-weight: 600; text-decoration: none; transition: all 0.3s; background: white; }
+    .page-item:hover { background: #F4F7FF; color: var(--blue); border-color: var(--blue); }
+    .page-item.active { background: var(--blue); color: white; border-color: var(--blue); }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- PAGE HERO -->
+  <div id="page-hero-placeholder"
+    data-title="MATERI <span>KEGIATAN</span>"
+    data-subtitle="Unduh materi dan bahan kegiatan LLDIKTI Wilayah IV"
+    data-breadcrumb='[{"label":"Publikasi"},{"label":"Materi Kegiatan"}]'>
+  </div>
+
+  <section class="section-materi">
+    <div class="section-inner">
+      
+      <!-- Table Controls -->
+      <div class="table-controls">
+        <div class="display-length">
+          Display 
+          <select>
+            <option value="10">10</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+          </select>
+          downloads per page
+        </div>
+        <div class="table-search">
+          <label>Search:</label>
+          <input type="text" placeholder="Cari materi...">
+        </div>
+      </div>
+
+      <!-- Data Table -->
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 50%;">Title</th>
+              <th style="width: 20%;">Categories</th>
+              <th style="width: 15%;">Update Date</th>
+              <th style="width: 15%;">Download</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td>
+                <div class="doc-cell">
+                  <div class="doc-icon doc">DOC</div>
+                  <div class="doc-info">
+                    <h4>Tambahan Materi Audit Mutu Internal (AMI)</h4>
+                    <p>1 Version <i class="fas fa-download"></i> 1194 downloads</p>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="cat-tag">Downloads</span><br>
+                <span class="cat-tag">Materi Kegiatan</span>
+              </td>
+              <td>September 28, 2017</td>
+              <td><a href="#" class="btn-download">Download</a></td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="doc-cell">
+                  <div class="doc-icon rar">RAR</div>
+                  <div class="doc-info">
+                    <h4>Petunjuk Singkat Perbaikan Data dan Pelaporan Data melalui Aplikasi Feeder</h4>
+                    <p>1 Version <i class="fas fa-download"></i> 2329 downloads</p>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="cat-tag">Downloads</span><br>
+                <span class="cat-tag">Materi Kegiatan</span>
+              </td>
+              <td>June 30, 2015</td>
+              <td><a href="#" class="btn-download">Download</a></td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="doc-cell">
+                  <div class="doc-icon ppt">PPT</div>
+                  <div class="doc-info">
+                    <h4>Materi Workshop Kompetensi Pembelajaran Bagi Dosen</h4>
+                    <p>1 Version <i class="fas fa-download"></i> 864 downloads</p>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="cat-tag">Downloads</span><br>
+                <span class="cat-tag">Materi Kegiatan</span>
+              </td>
+              <td>March 23, 2018</td>
+              <td><a href="#" class="btn-download">Download</a></td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="doc-cell">
+                  <div class="doc-icon pdf">PDF</div>
+                  <div class="doc-info">
+                    <h4>Materi Workshop Implementasi SPMI Tanggal 23 s.d 25 Oktober 2018</h4>
+                    <p>1 Version <i class="fas fa-download"></i> 775 downloads</p>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="cat-tag">Downloads</span><br>
+                <span class="cat-tag">Materi Kegiatan</span>
+              </td>
+              <td>October 26, 2018</td>
+              <td><a href="#" class="btn-download">Download</a></td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="doc-cell">
+                  <div class="doc-icon ppt">PPT</div>
+                  <div class="doc-info">
+                    <h4>Materi Webinar Strategi Pemenangan Hibah Penelitian Kemenristek dan Publikasi Internasional</h4>
+                    <p>1 Version <i class="fas fa-download"></i> 495 downloads</p>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="cat-tag">Downloads</span><br>
+                <span class="cat-tag">Materi Kegiatan</span>
+              </td>
+              <td>August 4, 2020</td>
+              <td><a href="#" class="btn-download">Download</a></td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination">
+        <a href="#" class="page-item">Previous</a>
+        <a href="#" class="page-item active">1</a>
+        <a href="#" class="page-item">2</a>
+        <a href="#" class="page-item">3</a>
+        <a href="#" class="page-item">Next</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div id="footer-placeholder"></div>
+
+  <!-- JavaScript -->
+  <script src="./components/shared.js"></script>
+</body>
+</html>

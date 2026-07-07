@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perencanaan & Strategi - LLDIKTI Wilayah IV</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="./components/shared.css" />
+  
+  <style>
+
+    /* LAYOUT PERENCANAAN */
+    .section-perencanaan { padding: 60px 0 100px; background: #FAFCFF; }
+    .perencanaan-container { display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: start; }
+    @media (max-width: 900px) { .perencanaan-container { grid-template-columns: 1fr; gap: 32px; } }
+
+    /* SIDEBAR NAV */
+    .perencanaan-sidebar { position: sticky; top: 100px; background: white; border-radius: 20px; box-shadow: 0 12px 32px rgba(8,42,153,.04); border: 1px solid rgba(8,42,153,.06); overflow: hidden; padding: 12px; }
+    .nav-btn { display: flex; align-items: center; gap: 16px; width: 100%; padding: 16px 20px; border: none; background: transparent; text-align: left; font-family: 'Poppins', sans-serif; font-size: .9375rem; font-weight: 600; color: var(--gray-6); border-radius: 12px; cursor: pointer; transition: all 0.3s; margin-bottom: 4px; }
+    .nav-btn:last-child { margin-bottom: 0; }
+    .nav-btn i { font-size: 1.125rem; color: var(--gray-4); transition: color 0.3s; width: 24px; text-align: center; }
+    
+    .nav-btn:hover { background: #F4F7FF; color: var(--blue); }
+    .nav-btn:hover i { color: var(--blue); }
+    
+    .nav-btn.active { background: var(--blue); color: white; box-shadow: 0 8px 16px rgba(8,42,153,0.15); }
+    .nav-btn.active i { color: var(--yellow); }
+
+    /* MAIN CONTENT AREA */
+    .perencanaan-main { background: white; border-radius: 24px; box-shadow: 0 16px 40px rgba(8,42,153,.04); border: 1px solid rgba(8,42,153,.06); padding: 40px; min-height: 500px; }
+    @media (max-width: 768px) { .perencanaan-main { padding: 24px; } }
+
+    .tab-content { display: none; animation: fadeIn 0.4s ease forwards; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .tab-header { margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid #E5E7EB; }
+    .tab-title { font-size: 1.75rem; font-weight: 800; color: var(--blue); margin: 0 0 8px 0; }
+    .tab-subtitle { font-size: .9375rem; color: var(--gray-5); margin: 0; }
+
+    /* DOC LIST */
+    .doc-grid { display: flex; flex-direction: column; gap: 16px; }
+    .doc-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 24px; border-radius: 16px; border: 1px solid #E5E7EB; background: white; transition: all 0.3s; }
+    .doc-card:hover { border-color: var(--blue); box-shadow: 0 12px 24px rgba(8,42,153,0.06); transform: translateX(8px); }
+    
+    .doc-info { display: flex; align-items: center; gap: 20px; flex: 1; }
+    .doc-icon { width: 48px; height: 48px; border-radius: 12px; background: rgba(239, 68, 68, 0.1); color: #EF4444; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+    
+    .doc-text h4 { margin: 0 0 4px 0; font-size: 1.05rem; font-weight: 600; color: var(--gray-7); line-height: 1.4; transition: color 0.3s; }
+    .doc-card:hover .doc-text h4 { color: var(--blue); }
+    .doc-meta { margin: 0; font-size: .8125rem; color: var(--gray-5); display: flex; gap: 16px; }
+    .doc-meta span { display: flex; align-items: center; gap: 6px; }
+    
+    .btn-download { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: var(--blue-l); color: var(--blue); font-size: .875rem; font-weight: 600; border-radius: 10px; text-decoration: none; transition: all 0.3s; }
+    .btn-download:hover { background: var(--blue); color: white; box-shadow: 0 8px 16px rgba(8,42,153,0.15); }
+
+    /* BANNER RUP */
+    .rup-banner { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: linear-gradient(135deg, var(--blue) 0%, #1a3c9e 100%); border-radius: 20px; padding: 60px 40px; color: white; position: relative; overflow: hidden; }
+    .rup-banner::after { content: '\f07a'; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; right: -20px; bottom: -20px; font-size: 10rem; opacity: 0.05; color: white; }
+    .rup-banner h3 { font-size: 1.75rem; font-weight: 800; margin: 0 0 16px 0; position: relative; z-index: 1; }
+    .rup-banner p { font-size: 1rem; opacity: 0.9; margin: 0 0 32px 0; max-width: 500px; line-height: 1.6; position: relative; z-index: 1; }
+    .rup-btn { display: inline-flex; align-items: center; gap: 12px; background: var(--yellow); color: var(--blue); padding: 16px 32px; border-radius: 12px; font-weight: 700; font-size: 1rem; text-decoration: none; position: relative; z-index: 1; transition: all 0.3s; }
+    .rup-btn:hover { background: white; transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- PAGE HERO -->
+  <div id="page-hero-placeholder"
+    data-title="PERENCANAAN <span>STRATEGIS</span>"
+    data-subtitle="Rencana Strategis dan Pengadaan LLDIKTI Wilayah IV"
+    data-breadcrumb='[{"label":"Layanan Publik"},{"label":"Perencanaan"}]'>
+  </div>
+
+  <section class="section-perencanaan">
+    <div class="section-inner">
+      <div class="perencanaan-container">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <div class="perencanaan-sidebar">
+          <button class="nav-btn active" data-target="renstra">
+            <i class="fas fa-chess-knight"></i> Rencana Strategis
+          </button>
+          <button class="nav-btn" data-target="rup">
+            <i class="fas fa-shopping-cart"></i> Rencana Umum Pengadaan
+          </button>
+        </div>
+
+        <!-- MAIN CONTENT AREA -->
+        <div class="perencanaan-main">
+          
+          <!-- TAB 1: Rencana Strategis -->
+          <div class="tab-content active" id="renstra">
+            <div class="tab-header">
+              <h2 class="tab-title">Rencana Strategis</h2>
+              <p class="tab-subtitle">Dokumen perencanaan strategis (Renstra) LLDIKTI Wilayah IV.</p>
+            </div>
+            
+            <div class="doc-grid">
+              <div class="doc-card">
+                <div class="doc-info">
+                  <div class="doc-icon"><i class="fas fa-file-pdf"></i></div>
+                  <div class="doc-text">
+                    <h4>Rencana Strategis (RENSTRA) Tahun 2020 - 2024 (Revisi)</h4>
+                    <div class="doc-meta">
+                      <span><i class="fas fa-calendar-alt"></i> 14 April 2023</span>
+                    </div>
+                  </div>
+                </div>
+                <a href="#" class="btn-download"><i class="fas fa-download"></i> Unduh</a>
+              </div>
+              
+              <div class="doc-card">
+                <div class="doc-info">
+                  <div class="doc-icon"><i class="fas fa-file-pdf"></i></div>
+                  <div class="doc-text">
+                    <h4>Rencana Strategis (RENSTRA) Tahun 2020 - 2024</h4>
+                    <div class="doc-meta">
+                      <span><i class="fas fa-calendar-alt"></i> 10 Januari 2021</span>
+                    </div>
+                  </div>
+                </div>
+                <a href="#" class="btn-download"><i class="fas fa-download"></i> Unduh</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: Rencana Umum Pengadaan -->
+          <div class="tab-content" id="rup">
+            <div class="tab-header">
+              <h2 class="tab-title">Rencana Umum Pengadaan</h2>
+              <p class="tab-subtitle">Portal Informasi Rencana Umum Pengadaan (SiRUP).</p>
+            </div>
+            
+            <div class="rup-banner">
+              <h3>Sistem Informasi Rencana Umum Pengadaan</h3>
+              <p>Rencana Umum Pengadaan (RUP) LLDIKTI Wilayah IV dapat diakses secara transparan melalui portal resmi SiRUP Lembaga Kebijakan Pengadaan Barang/Jasa Pemerintah (LKPP).</p>
+              <a href="https://sirup.lkpp.go.id/" target="_blank" class="rup-btn">Akses Portal SiRUP <i class="fas fa-external-link-alt"></i></a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div id="footer-placeholder"></div>
+
+  <!-- JavaScript -->
+  <script src="./components/shared.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const navBtns = document.querySelectorAll('.nav-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      navBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          navBtns.forEach(b => b.classList.remove('active'));
+          tabContents.forEach(c => c.classList.remove('active'));
+          
+          btn.classList.add('active');
+          const targetId = btn.getAttribute('data-target');
+          document.getElementById(targetId).classList.add('active');
+          
+          if(window.innerWidth < 900) {
+            document.querySelector('.perencanaan-main').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+      
+      const hash = window.location.hash.replace('#', '');
+      if(hash) {
+        const targetBtn = document.querySelector(`.nav-btn[data-target="${hash}"]`);
+        if(targetBtn) targetBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>

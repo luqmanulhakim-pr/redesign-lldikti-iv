@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artikel Kampus Berdampak - LLDIKTI Wilayah IV</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="./components/shared.css" />
+  
+  <style>
+
+    /* LAYOUT BERITA */
+    .section-news { padding: 60px 0 100px; background: #FAFCFF; }
+    
+    .news-controls { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; gap: 20px; flex-wrap: wrap; }
+    .search-box { position: relative; flex: 1; max-width: 400px; }
+    .search-box input { width: 100%; padding: 14px 20px 14px 48px; border-radius: 12px; border: 1px solid #E5E7EB; font-family: 'Poppins', sans-serif; font-size: .9375rem; outline: none; transition: all 0.3s; box-shadow: 0 4px 12px rgba(0,0,0,0.02); }
+    .search-box input:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(8,42,153,0.1); }
+    .search-box i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--gray-4); }
+
+    .category-filters { display: flex; gap: 12px; flex-wrap: wrap; }
+    .filter-btn { padding: 10px 20px; background: white; border: 1px solid #E5E7EB; border-radius: 30px; font-family: 'Poppins', sans-serif; font-size: .875rem; font-weight: 500; color: var(--gray-6); cursor: pointer; transition: all 0.3s; }
+    .filter-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .filter-btn.active { background: var(--blue); color: white; border-color: var(--blue); box-shadow: 0 8px 16px rgba(8,42,153,0.2); }
+
+    /* NEWS GRID */
+    .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 32px; }
+    
+    /* NEWS CARD MATCHING SCREENSHOT */
+    .news-card { display: flex; flex-direction: column; background: white; border-radius: 16px; overflow: hidden; border: 1px solid #F0F0F0; box-shadow: 0 8px 24px rgba(0,0,0,0.04); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer; text-decoration: none; color: inherit; }
+    .news-card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(8,42,153,.08); }
+    
+    .news-card-img { width: 100%; height: 220px; position: relative; overflow: hidden; }
+    .news-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; position: absolute; top:0; left:0; }
+    .news-card:hover .news-card-img img { transform: scale(1.05); }
+    
+    /* Dark Blue Badge */
+    .news-badge { position: absolute; top: 16px; left: 16px; background: var(--blue); color: white; padding: 6px 16px; border-radius: 20px; font-size: .75rem; font-weight: 600; letter-spacing: 0.5px; z-index: 2; }
+    
+    .news-card-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+    .news-card-title { font-size: 1.1rem; font-weight: 500; color: var(--blue); line-height: 1.5; margin: 0 0 16px 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; transition: opacity 0.3s; }
+    .news-card:hover .news-card-title { opacity: 0.8; }
+    
+    .news-card-footer { display: flex; align-items: center; border-top: 1px solid #F3F4F6; padding: 16px 24px; background: white; margin-top: auto; }
+    .news-meta { font-size: .8125rem; color: var(--gray-5); font-weight: 400; display: flex; align-items: center; gap: 8px; }
+    .news-meta span { white-space: nowrap; }
+    .news-meta .dot { width: 4px; height: 4px; background: var(--gray-4); border-radius: 50%; }
+
+    /* PAGINATION */
+    .pagination { display: flex; justify-content: center; gap: 8px; margin-top: 60px; }
+    .page-item { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid #E5E7EB; color: var(--gray-6); font-weight: 600; text-decoration: none; transition: all 0.3s; background: white; box-shadow: 0 4px 12px rgba(0,0,0,0.02); }
+    .page-item:hover { background: #F4F7FF; color: var(--blue); border-color: var(--blue); }
+    .page-item.active { background: var(--blue); color: white; border-color: var(--blue); box-shadow: 0 8px 16px rgba(8,42,153,0.2); }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- PAGE HERO -->
+  <div id="page-hero-placeholder"
+    data-title="KAMPUS <span>BERDAMPAK</span>"
+    data-subtitle="Artikel inovasi, prestasi, dan pengabdian kampus"
+    data-breadcrumb='[{"label":"Publikasi"},{"label":"Kampus Berdampak"}]'>
+  </div>
+
+  <section class="section-news">
+    <div class="section-inner">
+      
+      <div class="news-controls">
+        <div class="category-filters">
+          <button class="filter-btn active">Semua Artikel</button>
+          <button class="filter-btn">Inovasi</button>
+          <button class="filter-btn">Pengabdian</button>
+          <button class="filter-btn">Prestasi</button>
+        </div>
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Cari artikel kampus berdampak...">
+        </div>
+      </div>
+
+      <div class="news-grid">
+        <!-- CARD 1 -->
+        <a href="detail-berita.html" class="news-card">
+          <div class="news-card-img">
+            <span class="news-badge">Inovasi</span>
+            <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=800" alt="Artikel" loading="lazy">
+          </div>
+          <div class="news-card-body">
+            <h3 class="news-card-title">Pengembangan Teknologi Tepat Guna oleh Mahasiswa ITB untuk Pertanian Desa</h3>
+          </div>
+          <div class="news-card-footer">
+            <div class="news-meta">
+              <span>Universitas A</span>
+              <span class="dot"></span>
+              <span>June 20, 2026</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- CARD 2 -->
+        <a href="detail-berita.html" class="news-card">
+          <div class="news-card-img">
+            <span class="news-badge">Pengabdian</span>
+            <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80&w=800" alt="Artikel" loading="lazy">
+          </div>
+          <div class="news-card-body">
+            <h3 class="news-card-title">Program Desa Binaan Universitas Telkom: Digitalisasi UMKM Lokal</h3>
+          </div>
+          <div class="news-card-footer">
+            <div class="news-meta">
+              <span>Universitas B</span>
+              <span class="dot"></span>
+              <span>June 18, 2026</span>
+            </div>
+          </div>
+        </a>
+        
+        <!-- CARD 3 -->
+        <a href="detail-berita.html" class="news-card">
+          <div class="news-card-img">
+            <span class="news-badge">Prestasi</span>
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800" alt="Artikel" loading="lazy">
+          </div>
+          <div class="news-card-body">
+            <h3 class="news-card-title">Tim Robotika Universitas Widyatama Raih Juara 1 Kompetisi Internasional</h3>
+          </div>
+          <div class="news-card-footer">
+            <div class="news-meta">
+              <span>Universitas C</span>
+              <span class="dot"></span>
+              <span>June 15, 2026</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div id="footer-placeholder"></div>
+
+  <!-- JavaScript -->
+  <script src="./components/shared.js"></script>
+</body>
+</html>

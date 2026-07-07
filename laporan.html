@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan Publik - LLDIKTI Wilayah IV</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="./components/shared.css" />
+  
+  <style>
+
+    /* LAYOUT KINERJA */
+    .section-kinerja { padding: 60px 0 100px; background: #FAFCFF; }
+    .kinerja-container { display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: start; }
+    @media (max-width: 900px) { .kinerja-container { grid-template-columns: 1fr; gap: 32px; } }
+
+    /* SIDEBAR NAV */
+    .kinerja-sidebar { position: sticky; top: 100px; background: white; border-radius: 20px; box-shadow: 0 12px 32px rgba(8,42,153,.04); border: 1px solid rgba(8,42,153,.06); overflow: hidden; padding: 12px; }
+    .nav-btn { display: flex; align-items: center; gap: 16px; width: 100%; padding: 16px 20px; border: none; background: transparent; text-align: left; font-family: 'Poppins', sans-serif; font-size: .9375rem; font-weight: 600; color: var(--gray-6); border-radius: 12px; cursor: pointer; transition: all 0.3s; margin-bottom: 4px; }
+    .nav-btn:last-child { margin-bottom: 0; }
+    .nav-btn i { font-size: 1.125rem; color: var(--gray-4); transition: color 0.3s; width: 24px; text-align: center; }
+    
+    .nav-btn:hover { background: #F4F7FF; color: var(--blue); }
+    .nav-btn:hover i { color: var(--blue); }
+    
+    .nav-btn.active { background: var(--blue); color: white; box-shadow: 0 8px 16px rgba(8,42,153,0.15); }
+    .nav-btn.active i { color: var(--yellow); }
+
+    /* MAIN CONTENT AREA */
+    .kinerja-main { background: white; border-radius: 24px; box-shadow: 0 16px 40px rgba(8,42,153,.04); border: 1px solid rgba(8,42,153,.06); padding: 40px; min-height: 600px; }
+    @media (max-width: 768px) { .kinerja-main { padding: 24px; } }
+
+    .tab-content { display: none; animation: fadeIn 0.4s ease forwards; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .tab-header { margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid #E5E7EB; display: flex; align-items: center; justify-content: space-between; }
+    .tab-title { font-size: 1.75rem; font-weight: 800; color: var(--blue); margin: 0; }
+    .tab-subtitle { font-size: .9375rem; color: var(--gray-5); margin: 8px 0 0 0; }
+    
+    .badge-count { background: var(--blue-l); color: var(--blue); padding: 6px 16px; border-radius: 20px; font-size: .8125rem; font-weight: 700; }
+
+    /* DOCUMENT CARDS (Modern List) */
+    .doc-grid { display: flex; flex-direction: column; gap: 16px; }
+    .doc-card { 
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; 
+      padding: 20px 24px; border-radius: 16px; border: 1px solid #E5E7EB; 
+      background: white; transition: all 0.3s;
+    }
+    .doc-card:hover { border-color: var(--blue); box-shadow: 0 12px 24px rgba(8,42,153,0.06); transform: translateX(8px); }
+    
+    .doc-info { display: flex; align-items: center; gap: 20px; flex: 1; }
+    .doc-icon { width: 48px; height: 48px; border-radius: 12px; background: rgba(239, 68, 68, 0.1); color: #EF4444; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+    .doc-icon.doc-excel { background: rgba(16, 185, 129, 0.1); color: #10B981; }
+    
+    .doc-text h4 { margin: 0 0 4px 0; font-size: 1.05rem; font-weight: 600; color: var(--gray-7); line-height: 1.4; transition: color 0.3s; }
+    .doc-card:hover .doc-text h4 { color: var(--blue); }
+    .doc-meta { margin: 0; font-size: .8125rem; color: var(--gray-5); display: flex; gap: 16px; }
+    .doc-meta span { display: flex; align-items: center; gap: 6px; }
+    
+    .doc-action { flex-shrink: 0; }
+    .btn-download { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: var(--blue-l); color: var(--blue); font-size: .875rem; font-weight: 600; border-radius: 10px; text-decoration: none; transition: all 0.3s; }
+    .btn-download:hover { background: var(--blue); color: white; box-shadow: 0 8px 16px rgba(8,42,153,0.15); }
+
+    @media (max-width: 640px) {
+      .doc-card { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .doc-action { width: 100%; }
+      .btn-download { width: 100%; justify-content: center; }
+    }
+
+    /* PDF VIEWER CONTAINER */
+    .pdf-viewer-wrap { width: 100%; height: 700px; border-radius: 16px; overflow: hidden; border: 1px solid #E5E7EB; background: #F4F7FF; display: flex; flex-direction: column; }
+    .pdf-toolbar { padding: 12px 20px; background: white; border-bottom: 1px solid #E5E7EB; display: flex; gap: 12px; align-items: center; }
+    .pdf-toolbar select { padding: 8px 16px; border-radius: 8px; border: 1px solid #E5E7EB; outline: none; font-family: 'Poppins', sans-serif; font-size: .875rem; flex: 1; cursor: pointer; }
+    .pdf-iframe { width: 100%; flex: 1; border: none; }
+    
+    .empty-state { text-align: center; padding: 60px 20px; color: var(--gray-5); }
+    .empty-state i { font-size: 3rem; color: #E5E7EB; margin-bottom: 16px; }
+    .empty-state p { margin: 0; font-size: 1rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- PAGE HERO -->
+  <div id="page-hero-placeholder"
+    data-title="LAPORAN <span>PUBLIK</span>"
+    data-subtitle="Transparansi Keuangan, Tahunan, dan Kepuasan Masyarakat"
+    data-breadcrumb='[{"label":"Profil LLDIKTI"},{"label":"Laporan Publik"}]'>
+  </div>
+
+  <section class="section-kinerja">
+    <div class="section-inner">
+      <div class="kinerja-container">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <div class="kinerja-sidebar">
+          <button class="nav-btn active" data-target="lap-keuangan">
+            <i class="fas fa-wallet"></i> Laporan Keuangan
+          </button>
+          <button class="nav-btn" data-target="lap-tahunan">
+            <i class="fas fa-book-open"></i> Laporan Tahunan
+          </button>
+          <button class="nav-btn" data-target="ikm">
+            <i class="fas fa-users"></i> Indeks Kepuasan Masyarakat
+          </button>
+        </div>
+
+        <!-- MAIN CONTENT AREA -->
+        <div class="kinerja-main">
+          
+          <!-- TAB: Laporan Keuangan -->
+          <div class="tab-content active" id="lap-keuangan">
+            <div class="tab-header">
+              <div>
+                <h2 class="tab-title">Laporan Keuangan</h2>
+                <p class="tab-subtitle">Audited Financial Reports dan transparansi realisasi anggaran.</p>
+              </div>
+            </div>
+            <div class="empty-state">
+              <i class="fas fa-file-invoice-dollar"></i>
+              <p>Dokumen Laporan Keuangan akan segera tersedia.</p>
+            </div>
+          </div>
+
+          <!-- TAB: Laporan Tahunan (PDF VIEWER) -->
+          <div class="tab-content" id="lap-tahunan">
+            <div class="tab-header">
+              <div>
+                <h2 class="tab-title">Laporan Tahunan</h2>
+                <p class="tab-subtitle">Buku Laporan Tahunan komprehensif LLDIKTI Wilayah IV.</p>
+              </div>
+            </div>
+            
+            <div class="pdf-viewer-wrap">
+              <div class="pdf-toolbar">
+                <i class="fas fa-book" style="color:var(--blue);"></i>
+                <select id="pdf-selector">
+                  <option value="https://lldikti4.kemdiktisaintek.go.id/wp-content/uploads/2023/08/LAPORAN-TAHUNAN-LLDIKTI-4-TAHUN-2022.pdf">Laporan Tahunan Tahun 2022</option>
+                  <option value="#">Laporan Tahunan Tahun 2021</option>
+                  <option value="#">Laporan Tahunan Tahun 2020</option>
+                </select>
+                <a href="#" class="btn-download" style="padding: 8px 16px;"><i class="fas fa-external-link-alt"></i> Buka Penuh</a>
+              </div>
+              <iframe class="pdf-iframe" id="pdf-frame" src="https://lldikti4.kemdiktisaintek.go.id/wp-content/uploads/2023/08/LAPORAN-TAHUNAN-LLDIKTI-4-TAHUN-2022.pdf#toolbar=0" title="PDF Viewer"></iframe>
+            </div>
+          </div>
+
+          <!-- TAB: IKM -->
+          <div class="tab-content" id="ikm">
+            <div class="tab-header">
+              <div>
+                <h2 class="tab-title">Indeks Kepuasan Masyarakat</h2>
+                <p class="tab-subtitle">Laporan Penilaian Pelayanan Publik.</p>
+              </div>
+              <div class="badge-count">5 Laporan</div>
+            </div>
+            
+            <div class="doc-grid">
+              <div class="doc-card">
+                <div class="doc-info">
+                  <div class="doc-icon"><i class="fas fa-file-pdf"></i></div>
+                  <div class="doc-text">
+                    <h4>Laporan IKM Tahun 2025</h4>
+                  </div>
+                </div>
+                <div class="doc-action">
+                  <a href="#" class="btn-download"><i class="fas fa-download"></i> Unduh</a>
+                </div>
+              </div>
+              <div class="doc-card">
+                <div class="doc-info">
+                  <div class="doc-icon"><i class="fas fa-file-pdf"></i></div>
+                  <div class="doc-text">
+                    <h4>Laporan IKM Tahun 2024</h4>
+                  </div>
+                </div>
+                <div class="doc-action">
+                  <a href="#" class="btn-download"><i class="fas fa-download"></i> Unduh</a>
+                </div>
+              </div>
+              <div class="doc-card">
+                <div class="doc-info">
+                  <div class="doc-icon"><i class="fas fa-file-pdf"></i></div>
+                  <div class="doc-text">
+                    <h4>Laporan IKM Tahun 2023</h4>
+                  </div>
+                </div>
+                <div class="doc-action">
+                  <a href="#" class="btn-download"><i class="fas fa-download"></i> Unduh</a>
+                </div>
+              </div>
+              <div class="doc-card">
+                <div class="doc-info">
+                  <div class="doc-icon"><i class="fas fa-file-pdf"></i></div>
+                  <div class="doc-text">
+                    <h4>Laporan IKM Tahun 2022</h4>
+                  </div>
+                </div>
+                <div class="doc-action">
+                  <a href="#" class="btn-download"><i class="fas fa-download"></i> Unduh</a>
+                </div>
+              </div>
+              <div class="doc-card">
+                <div class="doc-info">
+                  <div class="doc-icon"><i class="fas fa-file-pdf"></i></div>
+                  <div class="doc-text">
+                    <h4>Laporan IKM Tahun 2021</h4>
+                  </div>
+                </div>
+                <div class="doc-action">
+                  <a href="#" class="btn-download"><i class="fas fa-download"></i> Unduh</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div id="footer-placeholder"></div>
+
+  <!-- JavaScript -->
+  <script src="./components/shared.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const navBtns = document.querySelectorAll('.nav-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      navBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          // Remove active class from all
+          navBtns.forEach(b => b.classList.remove('active'));
+          tabContents.forEach(c => c.classList.remove('active'));
+          
+          // Add active class to clicked button and corresponding tab
+          btn.classList.add('active');
+          const targetId = btn.getAttribute('data-target');
+          document.getElementById(targetId).classList.add('active');
+          
+          // Smooth scroll to top of main area on mobile
+          if(window.innerWidth < 900) {
+            document.querySelector('.kinerja-main').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+      
+      // Hash routing
+      const hash = window.location.hash.replace('#', '');
+      if(hash) {
+        const targetBtn = document.querySelector(`.nav-btn[data-target="${hash}"]`);
+        if(targetBtn) targetBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>

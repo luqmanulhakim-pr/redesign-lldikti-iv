@@ -1,0 +1,1846 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLDIKTI Wilayah IV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="./components/shared.css" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      color: #1F2937;
+      background: #fff;
+      overflow-x: hidden
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit
+    }
+
+    :root {
+      --blue: #082A99;
+      --blue-d: #061e7a;
+      --blue-l: #EEF2FF;
+      --yellow: #FFB94C;
+      --white: #ffffff;
+      --gray-5: #6B7280;
+      --gray-9: #111827;
+      --nav-h: 72px;
+      --max-w: 1280px;
+    }
+
+    /* â”€â”€ NAVBAR â”€â”€ */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      padding: 0 2rem;
+      transition: background .35s ease, box-shadow .35s ease;
+      background: transparent;
+    }
+
+    .navbar.scrolled {
+      background: var(--white);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, .09)
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: 40px;
+      flex-shrink: 0
+    }
+
+    .nav-logo-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(8, 42, 153, .35);
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1
+    }
+
+    .nav-logo-main {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--white);
+      transition: color .3s
+    }
+
+    .nav-logo-sub {
+      font-size: .625rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, .65);
+      letter-spacing: .04em;
+      transition: color .3s
+    }
+
+    .navbar.scrolled .nav-logo-main {
+      color: var(--blue)
+    }
+
+    .navbar.scrolled .nav-logo-sub {
+      color: var(--gray-5)
+    }
+
+    .nav-items {
+      display: flex;
+      align-items: center;
+      flex: 1
+    }
+
+    .nav-item {
+      position: relative
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 18px;
+      height: var(--nav-h);
+      font-size: .875rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, .9);
+      transition: color .25s;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .nav-link .chev {
+      font-size: .625rem;
+      transition: transform .3s
+    }
+
+    .nav-item.mega-active .chev {
+      transform: rotate(180deg)
+    }
+
+    .navbar.scrolled .nav-link {
+      color: var(--gray-9)
+    }
+
+    .navbar.scrolled .nav-link:hover {
+      color: var(--blue)
+    }
+
+    .nav-item.mega-active .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 18px;
+      right: 18px;
+      height: 3px;
+      background: var(--yellow);
+      border-radius: 99px 99px 0 0;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto
+    }
+
+    .nav-search {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, .8);
+      font-size: .875rem;
+      transition: background .2s, color .2s;
+    }
+
+    .nav-search:hover {
+      background: rgba(255, 255, 255, .12);
+      color: var(--white)
+    }
+
+    .navbar.scrolled .nav-search {
+      color: var(--gray-5)
+    }
+
+    .navbar.scrolled .nav-search:hover {
+      background: var(--blue-l);
+      color: var(--blue)
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 20px;
+      background: var(--yellow);
+      color: var(--blue);
+      font-size: .8125rem;
+      font-weight: 700;
+      border-radius: 999px;
+      transition: background .2s, transform .2s;
+      box-shadow: 0 2px 12px rgba(255, 185, 76, .35);
+    }
+
+    .nav-cta:hover {
+      background: #f5ac34;
+      transform: translateY(-1px)
+    }
+
+    /* â”€â”€ MEGA MENU â”€â”€ */
+    .mega-backdrop {
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, .42);
+      backdrop-filter: blur(3px);
+      z-index: 990;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s;
+    }
+
+    .mega-backdrop.show {
+      opacity: 1;
+      pointer-events: auto
+    }
+
+    .mega-panel {
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      z-index: 995;
+      background: var(--white);
+      box-shadow: 0 24px 60px rgba(8, 42, 153, .18);
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: opacity .3s ease, transform .3s ease;
+      border-top: 3px solid var(--yellow);
+    }
+
+    .mega-panel.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto
+    }
+
+    .mega-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 24px 2rem;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 32px;
+    }
+
+    .mega-akses {
+      border-right: 1px solid #E5E7EB;
+      padding-right: 32px
+    }
+
+    .mega-akses-title {
+      font-size: .6875rem;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .akses-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px
+    }
+
+    .akses-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #E5E7EB;
+      background: #FAFAFA;
+      font-size: .75rem;
+      font-weight: 500;
+      color: var(--gray-9);
+      transition: background .2s, border-color .2s, color .2s;
+      cursor: pointer;
+    }
+
+    .akses-item:hover {
+      background: var(--blue-l);
+      border-color: rgba(8, 42, 153, .2);
+      color: var(--blue)
+    }
+
+    .akses-item:hover .akses-icon {
+      background: var(--blue);
+      color: var(--white)
+    }
+
+    .akses-icon {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      border-radius: 6px;
+      background: var(--blue-l);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue);
+      font-size: .7rem;
+      transition: background .2s, color .2s;
+    }
+
+    .mega-content-title {
+      font-size: 1.125rem;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 2px
+    }
+
+    .mega-content-sub {
+      font-size: .75rem;
+      color: var(--gray-5);
+      margin-bottom: 16px
+    }
+
+    .mega-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px
+    }
+
+    .mega-card {
+      border-radius: 12px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .mega-card--blue {
+      background: linear-gradient(135deg, var(--blue) 0%, #0D3ECC 100%)
+    }
+
+    .mega-card--light {
+      background: var(--blue-l);
+      border: 1px solid rgba(8, 42, 153, .1)
+    }
+
+    .mega-card--yellow {
+      background: linear-gradient(135deg, #FFF7ED, #FEE9C4);
+      border: 1px solid rgba(255, 185, 76, .3)
+    }
+
+    .mega-card-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .875rem;
+      margin-bottom: 10px;
+    }
+
+    .mega-card--blue .mega-card-icon {
+      background: rgba(255, 255, 255, .15);
+      color: var(--yellow)
+    }
+
+    .mega-card--light .mega-card-icon {
+      background: var(--blue);
+      color: var(--white)
+    }
+
+    .mega-card--yellow .mega-card-icon {
+      background: var(--yellow);
+      color: var(--blue)
+    }
+
+    .mega-card-head {
+      font-size: .8125rem;
+      font-weight: 700;
+      margin-bottom: 8px
+    }
+
+    .mega-card--blue .mega-card-head {
+      color: var(--white)
+    }
+
+    .mega-card--light .mega-card-head,
+    .mega-card--yellow .mega-card-head {
+      color: var(--blue)
+    }
+
+    .mega-card-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .mega-card-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .75rem;
+      font-weight: 500;
+      padding: 3px 0;
+      transition: gap .2s;
+    }
+
+    .mega-card--blue .mega-card-link {
+      color: rgba(255, 255, 255, .8)
+    }
+
+    .mega-card--light .mega-card-link,
+    .mega-card--yellow .mega-card-link {
+      color: #374151
+    }
+
+    .mega-card-link:hover {
+      gap: 11px
+    }
+
+    .mega-card--blue .mega-card-link:hover {
+      color: var(--yellow)
+    }
+
+    .mega-card--light .mega-card-link:hover {
+      color: var(--blue)
+    }
+
+    .mega-card-link i.arrow {
+      font-size: .5625rem;
+      opacity: .6
+    }
+
+    .mega-footer-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      background: var(--blue-l);
+      border-radius: 999px;
+      font-size: .7rem;
+      font-weight: 600;
+      color: var(--blue);
+      text-decoration: none;
+      transition: background .2s;
+    }
+
+    .mega-footer-tag:hover {
+      background: rgba(8, 42, 153, .15)
+    }
+
+    /* â”€â”€ HERO â”€â”€ */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 620px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-video-wrap {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: #040e30;
+    }
+
+    .hero-video-wrap video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+    }
+
+    .hero-overlay-1 {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(4, 14, 48, .82) 0%, rgba(8, 42, 153, .58) 50%, rgba(4, 14, 48, .72) 100%);
+    }
+
+    .hero-overlay-2 {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 160px;
+      background: linear-gradient(to top, rgba(4, 14, 48, .65), transparent);
+    }
+
+    .hero-dots {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(circle, rgba(255, 255, 255, .055) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 999px;
+      padding: 7px 18px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--yellow);
+      box-shadow: 0 0 0 3px rgba(255, 185, 76, .3);
+      animation: pulse 2.5s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 3px rgba(255, 185, 76, .3)
+      }
+
+      50% {
+        box-shadow: 0 0 0 7px rgba(255, 185, 76, .08)
+      }
+    }
+
+    .hero-badge span {
+      font-size: .75rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, .85);
+      letter-spacing: .06em;
+      text-transform: uppercase
+    }
+
+    .hero-h1 {
+      font-size: clamp(2rem, 5vw, 3.75rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.12;
+      letter-spacing: -.03em;
+      margin-bottom: 8px;
+    }
+
+    .hero-h1 .accent {
+      color: var(--yellow)
+    }
+
+    .hero-h2 {
+      font-size: clamp(1.125rem, 2.5vw, 1.875rem);
+      font-weight: 600;
+      color: rgba(255, 255, 255, .72);
+      letter-spacing: -.01em;
+      margin-bottom: 20px;
+    }
+
+    .hero-rule {
+      width: 56px;
+      height: 4px;
+      background: var(--yellow);
+      border-radius: 99px;
+      margin-bottom: 24px
+    }
+
+    .hero-desc {
+      font-size: clamp(.9rem, 1.5vw, 1.0625rem);
+      color: rgba(255, 255, 255, .65);
+      line-height: 1.7;
+      max-width: 520px;
+      margin-bottom: 36px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 52px
+    }
+
+    .hero-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 14px 32px;
+      background: var(--yellow);
+      color: var(--blue);
+      font-size: .9375rem;
+      font-weight: 700;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(255, 185, 76, .35);
+      transition: background .2s, transform .2s, box-shadow .2s;
+    }
+
+    .hero-btn-primary:hover {
+      background: #f5ac34;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(255, 185, 76, .45)
+    }
+
+    .hero-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 14px 32px;
+      border: 1.5px solid rgba(255, 255, 255, .4);
+      color: var(--white);
+      font-size: .9375rem;
+      font-weight: 600;
+      border-radius: 12px;
+      backdrop-filter: blur(6px);
+      background: rgba(255, 255, 255, .06);
+      transition: background .2s, border-color .2s;
+    }
+
+    .hero-btn-ghost:hover {
+      background: rgba(255, 255, 255, .14);
+      border-color: rgba(255, 255, 255, .7)
+    }
+
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 16px;
+      padding: 20px 32px;
+      backdrop-filter: blur(8px);
+      max-width: 520px;
+    }
+
+    .hero-stat {
+      flex: 1;
+      text-align: center
+    }
+
+    .hero-stat-num {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -.04em;
+      line-height: 1
+    }
+
+    .hero-stat-num span {
+      color: var(--yellow)
+    }
+
+    .hero-stat-label {
+      font-size: .7rem;
+      color: rgba(255, 255, 255, .55);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: .06em
+    }
+
+    .hero-stat-div {
+      width: 1px;
+      height: 36px;
+      background: rgba(255, 255, 255, .15)
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255, 255, 255, .4);
+      font-size: .6875rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      animation: scrollBounce 2s infinite;
+    }
+
+    @keyframes scrollBounce {
+
+      0%,
+      100% {
+        transform: translateX(-50%) translateY(0)
+      }
+
+      50% {
+        transform: translateX(-50%) translateY(6px)
+      }
+    }
+
+    .placeholder-section {
+      height: 300px;
+      background: #F4F7FF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9CA3AF;
+      font-size: .875rem;
+    }
+
+    /* ================= NEW SECTIONS CSS ================= */
+    .section-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* REASONS SECTION */
+    .section-reasons {
+      padding: 80px 0 60px 0;
+      background: #F4F7FF;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      font-size: 1.125rem;
+      color: var(--gray-6);
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .section-line {
+      width: 60px;
+      height: 4px;
+      background: var(--yellow);
+      border-radius: 99px;
+      margin: 0 auto;
+    }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .reason-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 32px 24px;
+      box-shadow: 0 4px 20px rgba(8, 42, 153, 0.04);
+      border: 1px solid rgba(8, 42, 153, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .reason-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(8, 42, 153, 0.08);
+      border-color: rgba(8, 42, 153, 0.15);
+    }
+
+    .reason-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--blue-l);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 20px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .reason-card:hover .reason-icon-wrap {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .reason-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+
+    .reason-desc {
+      font-size: 0.875rem;
+      color: var(--gray-5);
+      line-height: 1.6;
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+
+    .reason-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--blue);
+      text-decoration: none;
+      transition: gap 0.2s;
+    }
+
+    .reason-link:hover {
+      gap: 12px;
+      color: #0D3ECC;
+    }
+
+    /* SEPARATOR SVG */
+    .section-separator {
+      position: relative;
+      background: #ffffff;
+      width: 100%;
+      height: 60px;
+      overflow: hidden;
+      line-height: 0;
+    }
+
+    .section-separator svg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: calc(100% + 1.3px);
+      height: 60px;
+    }
+
+    .section-separator .shape-fill {
+      fill: #F4F7FF;
+    }
+
+    /* EMPAT OPSI 1 */
+    .section-empat-1 {
+      padding: 60px 0 80px 0;
+      background: #ffffff;
+    }
+
+    .empat-1-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .empat-1-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .empat-1-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      background: rgba(255, 185, 76, 0.15);
+      color: #D97706;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .empat-1-title {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 900;
+      color: var(--blue);
+      line-height: 1.1;
+    }
+
+    .empat-1-title span {
+      color: var(--yellow);
+    }
+
+    .empat-1-sub {
+      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+      font-weight: 700;
+      color: var(--gray-9);
+      margin-bottom: 20px;
+    }
+
+    .empat-1-desc {
+      font-size: 0.9375rem;
+      color: var(--gray-5);
+      line-height: 1.6;
+      margin-bottom: 32px;
+      max-width: 500px;
+    }
+
+    .empat-1-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 32px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .empat-1-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--gray-9);
+    }
+
+    .empat-1-features li i {
+      color: #10B981;
+      font-size: 1rem;
+    }
+
+    .empat-1-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn-empat-primary {
+      padding: 14px 28px;
+      background: var(--blue);
+      color: var(--white);
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(8, 42, 153, 0.2);
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-empat-primary:hover {
+      background: #0D3ECC;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(8, 42, 153, 0.3);
+    }
+
+    .btn-empat-secondary {
+      padding: 14px 28px;
+      background: var(--blue-l);
+      color: var(--blue);
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-empat-secondary:hover {
+      background: rgba(8, 42, 153, 0.12);
+    }
+
+    .btn-empat-secondary i {
+      color: #EF4444;
+    }
+
+    .empat-1-visual {
+      position: relative;
+    }
+
+    .empat-1-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 20px 40px rgba(8, 42, 153, 0.08);
+      border: 1px solid rgba(8, 42, 153, 0.05);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .empat-1-card-bg {
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 200px;
+      height: 200px;
+      background: var(--yellow);
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.2;
+    }
+
+    .empat-1-card i.fa-laptop-code {
+      font-size: 5rem;
+      color: var(--blue);
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .empat-1-stats {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      position: relative;
+    }
+
+    .stat-box {
+      background: #F8FAFC;
+      border-radius: 12px;
+      padding: 16px 24px;
+      min-width: 120px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--blue);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-box span {
+      font-size: 0.75rem;
+      color: var(--gray-5);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* EMPAT OPSI 2 */
+    .section-empat-2 {
+      padding: 60px 0 100px 0;
+      background: #ffffff;
+    }
+
+    .empat-2-banner {
+      background: linear-gradient(135deg, var(--blue) 0%, #0D3ECC 100%);
+      border-radius: 24px;
+      padding: 50px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(8, 42, 153, 0.25);
+    }
+
+    .empat-2-banner::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      left: -50px;
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+    }
+
+    .empat-2-banner::after {
+      content: '';
+      position: absolute;
+      bottom: -150px;
+      right: -50px;
+      width: 400px;
+      height: 400px;
+      background: rgba(255, 185, 76, 0.08);
+      border-radius: 50%;
+    }
+
+    .empat-2-header {
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      margin-bottom: 48px;
+    }
+
+    .empat-2-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--white);
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      backdrop-filter: blur(4px);
+    }
+
+    .empat-2-title {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 900;
+      color: var(--yellow);
+      letter-spacing: 0.15em;
+      margin-bottom: 16px;
+    }
+
+    .empat-2-desc {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .empat-2-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      position: relative;
+      z-index: 10;
+      margin-bottom: 48px;
+    }
+
+    .empat-2-item {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .empat-2-item:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-4px);
+    }
+
+    .empat-2-item i {
+      font-size: 2rem;
+      color: var(--yellow);
+      margin-bottom: 20px;
+    }
+
+    .empat-2-item h4 {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .empat-2-item p {
+      font-size: 0.8125rem;
+      color: rgba(255, 255, 255, 0.65);
+      line-height: 1.5;
+    }
+
+    .empat-2-footer {
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .btn-empat-yellow {
+      padding: 16px 36px;
+      background: var(--yellow);
+      color: var(--blue);
+      border-radius: 99px;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(255, 185, 76, 0.3);
+      transition: all 0.2s;
+      display: inline-block;
+    }
+
+    .btn-empat-yellow:hover {
+      background: #f5ac34;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(255, 185, 76, 0.4);
+    }
+
+    /* DATA SEBARAN SECTION */
+    .section-data {
+      padding: 80px 0 100px 0;
+      background: #F8FAFC;
+    }
+
+    .badge-kalem {
+      display: inline-block;
+      padding: 6px 16px;
+      background: var(--blue-l);
+      color: var(--blue);
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      border: 1px solid rgba(8, 42, 153, 0.1);
+    }
+
+    .section-subtitle {
+      font-size: 0.875rem;
+      color: var(--gray-5);
+      margin-bottom: 24px;
+    }
+
+    .data-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .data-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 24px 16px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(8, 42, 153, 0.03);
+      border: 1px solid rgba(8, 42, 153, 0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .data-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(8, 42, 153, 0.06);
+    }
+
+    .data-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--blue-l);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin: 0 auto 16px auto;
+    }
+
+    .data-num {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 4px;
+      line-height: 1;
+    }
+
+    .data-label {
+      font-size: 0.75rem;
+      color: var(--gray-5);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .text-yellow {
+      color: var(--yellow) !important;
+    }
+
+    .data-totals {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .data-total-box {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 4px 20px rgba(8, 42, 153, 0.05);
+      border: 1px solid rgba(8, 42, 153, 0.05);
+    }
+
+    .data-total-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--blue) 0%, #0D3ECC 100%);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .data-total-num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--blue);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .data-total-label {
+      font-size: 0.8125rem;
+      color: var(--gray-5);
+      font-weight: 500;
+    }
+
+    .btn-outline-blue {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      border: 1.5px solid var(--blue);
+      color: var(--blue);
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-outline-blue:hover {
+      background: var(--blue-l);
+    }
+
+    /* TESTIMONI SECTION */
+    .section-testi {
+      padding: 80px 0;
+      background: var(--white);
+    }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .testi-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 4px 24px rgba(8, 42, 153, 0.04);
+      border: 1px solid rgba(8, 42, 153, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .testi-stars {
+      color: var(--yellow);
+      font-size: 0.875rem;
+      margin-bottom: 16px;
+      display: flex;
+      gap: 4px;
+    }
+
+    .testi-quote {
+      font-size: 0.9375rem;
+      color: var(--gray-9);
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+
+    .testi-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid rgba(8, 42, 153, 0.06);
+      padding-top: 20px;
+    }
+
+    .testi-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.875rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .testi-info h4 {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 2px;
+    }
+
+    .testi-info p {
+      font-size: 0.75rem;
+      color: var(--gray-5);
+    }
+
+    /* MITRA SECTION */
+    .section-mitra {
+      padding: 40px 0 60px 0;
+      background: #ffffff;
+      border-top: 1px solid #F3F4F6;
+    }
+
+    .mitra-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .mitra-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--gray-5);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .mitra-slider {
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .mitra-slider::before,
+    .mitra-slider::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 100px;
+      height: 100%;
+      z-index: 2;
+    }
+
+    .mitra-slider::before {
+      left: 0;
+      background: linear-gradient(to right, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+    }
+
+    .mitra-slider::after {
+      right: 0;
+      background: linear-gradient(to left, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+    }
+
+    .mitra-track {
+      display: inline-block;
+      animation: marquee 25s linear infinite;
+    }
+
+    .mitra-track:hover {
+      animation-play-state: paused;
+    }
+
+    .mitra-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 20px;
+      padding: 12px 24px;
+      background: #F8FAFC;
+      border-radius: 12px;
+      color: var(--gray-6);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      transition: all 0.3s ease;
+      cursor: default;
+      border: 1px solid rgba(0, 0, 0, 0.03);
+    }
+
+    .mitra-logo:hover {
+      background: #ffffff;
+      color: var(--blue);
+      border-color: rgba(8, 42, 153, 0.1);
+      box-shadow: 0 4px 12px rgba(8, 42, 153, 0.05);
+      transform: translateY(-2px);
+    }
+
+    .mitra-logo i {
+      font-size: 1.25rem;
+      color: var(--gray-4);
+      transition: color 0.3s ease;
+    }
+
+    .mitra-logo:hover i {
+      color: var(--yellow);
+    }
+
+    @keyframes marquee {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="navbar-placeholder"></div>
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-video-wrap">
+      <video autoplay loop muted playsinline class="hero-video">
+        <source src="assets/video.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-overlay-1"></div>
+    <div class="hero-overlay-2"></div>
+    <div class="hero-dots"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <!-- <span class="hero-badge-dot"></span> -->
+        <!-- <span>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi</span> -->
+      </div>
+      <h1 class="hero-h1">Lembaga Layanan<br /><span class="accent">Pendidikan Tinggi Wilayah IV</span></h1>
+      <p class="hero-h2">Jawa Barat &amp; Banten</p>
+      <div class="hero-rule"></div>
+      <p class="hero-desc">Memfasilitasi peningkatan mutu penyelenggaraan pendidikan tinggi swasta. Melayani dengan
+        profesional, berdampak nyata bagi civitas akademika.</p>
+      <div class="hero-ctas">
+        <a href="#" class="hero-btn-primary"><i class="fas fa-th-large"></i>Layanan EMPAT</a>
+        <a href="#" class="hero-btn-ghost"><i class="fas fa-info-circle"></i>Tentang Kami</a>
+      </div>
+    </div>
+    <div class="hero-scroll"><span>Scroll</span><i class="fas fa-chevron-down" style="font-size:.75rem"></i></div>
+  </section>
+
+  <!-- ============================================================
+       MENGAPA MEMILIH KAMI (Clean SDG-Inspired Cards)
+  ============================================================ -->
+  <section class="section-reasons">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2 class="section-title">Mengapa Memilih LLDIKTI Wilayah IV ?</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="reasons-grid">
+        <!-- Card 1 -->
+        <div class="reason-card">
+          <div class="reason-icon-wrap"><i class="fas fa-hands-helping"></i></div>
+          <h3 class="reason-title">Hadir untuk Anda</h3>
+          <p class="reason-desc">Siap memberikan layanan yang terbaik bagi seluruh civitas akademika di Jawa Barat dan
+            Banten.</p>
+          <a href="#" class="reason-link">Layanan Kami <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <!-- Card 2 -->
+        <div class="reason-card">
+          <div class="reason-icon-wrap"><i class="fas fa-laptop"></i></div>
+          <h3 class="reason-title">Akses Mudah</h3>
+          <p class="reason-desc">Mengajukan layanan di manapun dan kapanpun melalui platform digital EMPAT kami secara
+            praktis.</p>
+          <a href="https://empat.lldikti4.id/" target="_blank" class="reason-link">Layanan Online <i
+              class="fas fa-arrow-right"></i></a>
+        </div>
+        <!-- Card 3 -->
+        <div class="reason-card">
+          <div class="reason-icon-wrap"><i class="fas fa-bolt"></i></div>
+          <h3 class="reason-title">Selalu yang Terbaru</h3>
+          <p class="reason-desc">Berita dan Informasi terkini untuk Anda, diperbarui secara rutin, akurat, dan
+            transparan.</p>
+          <a href="#" class="reason-link">Publikasi <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <!-- Card 4 -->
+        <div class="reason-card">
+          <div class="reason-icon-wrap"><i class="fas fa-images"></i></div>
+          <h3 class="reason-title">Keabadian Momen</h3>
+          <p class="reason-desc">Kenangan yang tersimpan rapi dalam dokumentasi kegiatan dan galeri foto serta video
+            resmi.</p>
+          <a href="#" class="reason-link">Galeri Resmi <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEPARATOR SVG -->
+  <div class="section-separator">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path
+        d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
+        class="shape-fill"></path>
+    </svg>
+  </div>
+
+  <!-- ============================================================
+       LAYANAN EMPAT - OPSI 1 (Modern Split Layout)
+  ============================================================ -->
+  <section class="section-empat-1">
+    <div class="section-inner empat-1-grid">
+      <!-- Left -->
+      <div class="empat-1-content">
+        <div class="empat-1-badge">Platform Digital Terpadu</div>
+        <h2 class="empat-1-title">Layanan <span>EMPAT</span></h2>
+        <h3 class="empat-1-sub">LLDIKTI Wilayah IV</h3>
+        <p class="empat-1-desc">Layanan digital terintegrasi yang siap membantu Anda meningkatkan mutu penyelenggaraan
+          Pendidikan Tinggi di Jawa Barat dan Banten dengan cepat dan transparan.</p>
+
+        <ul class="empat-1-features">
+          <li><i class="fas fa-check-circle"></i> Pengajuan layanan online 24/7</li>
+          <li><i class="fas fa-check-circle"></i> Tracking status secara real-time</li>
+          <li><i class="fas fa-check-circle"></i> Dokumen terintegrasi &amp; aman</li>
+          <li><i class="fas fa-check-circle"></i> Dukungan teknis yang responsif</li>
+        </ul>
+
+        <div class="empat-1-ctas">
+          <a href="https://empat.lldikti4.id/" target="_blank" class="btn-empat-primary">Kunjungi Website EMPAT <i
+              class="fas fa-external-link-alt"></i></a>
+          <a href="https://www.youtube.com/watch?v=eIgJQMzYh2Q" target="_blank" class="btn-empat-secondary"><i
+              class="fab fa-youtube"></i> Panduan Aplikasi</a>
+        </div>
+      </div>
+      <!-- Right -->
+      <div class="empat-1-visual">
+        <div class="empat-1-card">
+          <div class="empat-1-card-bg"></div>
+          <i class="fas fa-laptop-code"></i>
+          <div class="empat-1-stats">
+            <div class="stat-box">
+              <strong>419+</strong>
+              <span>Institusi</span>
+            </div>
+            <div class="stat-box">
+              <strong>24/7</strong>
+              <span>Akses</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       DATA SEBARAN PERGURUAN TINGGI (Professional & Calm)
+  ============================================================ -->
+  <section class="section-data">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="badge-kalem">Statistik 2026</div>
+        <h2 class="section-title">Data Sebaran Perguruan Tinggi</h2>
+        <p class="section-subtitle">LLDIKTI Wilayah IV &middot; Data Update 13 Februari 2026</p>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="data-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 0;">
+        <div class="data-card">
+          <div class="data-icon"><i class="fas fa-university"></i></div>
+          <div class="data-num counter" data-target="214">0</div>
+          <div class="data-label">Perguruan Tinggi</div>
+        </div>
+        <div class="data-card">
+          <div class="data-icon"><i class="fas fa-book-reader"></i></div>
+          <div class="data-num counter" data-target="1900">0</div>
+          <div class="data-label">Program Studi</div>
+        </div>
+        <div class="data-card">
+          <div class="data-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+          <div class="data-num counter" data-target="14990">0</div>
+          <div class="data-label">Dosen</div>
+        </div>
+        <div class="data-card">
+          <div class="data-icon"><i class="fas fa-user-graduate"></i></div>
+          <div style="font-size: 1.75rem; font-weight: 800; color: var(--blue); margin-bottom: 4px; line-height: 1;">
+            <span class="counter" data-target="374">0</span>K+
+          </div>
+          <div class="data-label">Mahasiswa</div>
+        </div>
+      </div>
+      <div class="text-center" style="margin-top: 40px;">
+        <a href="https://direktori.lldikti4.id" target="_blank" class="btn-outline-blue">
+          <i class="fas fa-map-marked-alt"></i> Lihat Direktori Lengkap
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONI (Clean Cards)
+  ============================================================ -->
+  <section class="section-testi">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="badge-kalem">Apa Kata Mereka</div>
+        <h2 class="section-title">Testimoni</h2>
+        <p class="section-subtitle">Tanggapan tentang pelayanan publik LLDIKTI Wilayah IV</p>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="testi-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+              class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testi-quote">"Pelayanan LLDIKTI Wilayah IV sangat profesional dan responsif. Proses pengajuan
+            akreditasi kami berjalan lancar berkat panduan yang jelas dari tim."</p>
+          <div class="testi-user">
+            <div class="testi-avatar" style="background:#082A99; color:white;">AR</div>
+            <div class="testi-info">
+              <h4>Ahmad Ridwan, M.Pd</h4>
+              <p>Dosen â€“ Universitas Padjadjaran</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+              class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testi-quote">"Platform EMPAT sangat membantu institusi kami dalam mengurus perizinan dan pelaporan.
+            Interface yang ramah pengguna membuat prosesnya efisien."</p>
+          <div class="testi-user">
+            <div class="testi-avatar" style="background:#FFB94C; color:#082A99;">SW</div>
+            <div class="testi-info">
+              <h4>Siti Wahyuni, S.Kom</h4>
+              <p>Kaprodi â€“ Politeknik Bandung</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+              class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+          </div>
+          <p class="testi-quote">"LLDIKTI IV selalu update dengan regulasi terbaru. Tim mereka siap membantu kami
+            memahami kebijakan dan prosedur yang berlaku dengan sangat baik."</p>
+          <div class="testi-user">
+            <div class="testi-avatar" style="background:#EEF2FF; color:#082A99;">BS</div>
+            <div class="testi-info">
+              <h4>Budi Santoso, Ph.D</h4>
+              <p>Rektor â€“ Universitas Telkom</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MITRA & KERJA SAMA
+  ============================================================ -->
+  <section class="section-mitra">
+    <div class="section-inner">
+      <div class="mitra-header">
+        <h3 class="mitra-title">Telah Dipercaya &amp; Bekerja Sama Dengan</h3>
+      </div>
+      <div class="mitra-slider">
+        <div class="mitra-track">
+          <!-- Set 1 -->
+          <div class="mitra-logo"><i class="fas fa-university"></i> Universitas ABC</div>
+          <div class="mitra-logo"><i class="fas fa-building"></i> Industri XYZ</div>
+          <div class="mitra-logo"><i class="fas fa-laptop-code"></i> Tech Group</div>
+          <div class="mitra-logo"><i class="fas fa-globe"></i> Global Partner</div>
+          <div class="mitra-logo"><i class="fas fa-hands-helping"></i> Pemprov Jabar</div>
+          <div class="mitra-logo"><i class="fas fa-landmark"></i> Kemenkeu</div>
+          <div class="mitra-logo"><i class="fas fa-network-wired"></i> Telkomnet</div>
+          <!-- Set 2 (Duplikasi untuk animasi loop) -->
+          <div class="mitra-logo"><i class="fas fa-university"></i> Universitas ABC</div>
+          <div class="mitra-logo"><i class="fas fa-building"></i> Industri XYZ</div>
+          <div class="mitra-logo"><i class="fas fa-laptop-code"></i> Tech Group</div>
+          <div class="mitra-logo"><i class="fas fa-globe"></i> Global Partner</div>
+          <div class="mitra-logo"><i class="fas fa-hands-helping"></i> Pemprov Jabar</div>
+          <div class="mitra-logo"><i class="fas fa-landmark"></i> Kemenkeu</div>
+          <div class="mitra-logo"><i class="fas fa-network-wired"></i> Telkomnet</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <div id="footer-placeholder"></div>
+  <script src="./components/shared.js" defer></script>
+  <script>
+    function runCounter(el) {
+      const target = parseInt(el.dataset.target);
+      const dur = 2000;
+      const start = performance.now();
+      (function step(now) {
+        const p = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(eased * target).toLocaleString('id-ID');
+        if (p < 1) requestAnimationFrame(step);
+      })(start);
+    }
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { runCounter(e.target); io.unobserve(e.target); } });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('.counter').forEach(c => io.observe(c));
+  </script>
+</body>
+
+</html>
