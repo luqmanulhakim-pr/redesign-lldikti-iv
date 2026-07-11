@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Berita Terkini - LLDIKTI Wilayah IV</title>
+  <title>Publikasi - LLDIKTI Wilayah IV</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -73,11 +73,8 @@
     <div class="section-inner">
       
       <div class="news-controls">
-        <div class="category-filters">
-          <button class="filter-btn active">Semua Berita</button>
-          <button class="filter-btn">Akademik</button>
-          <button class="filter-btn">Kelembagaan</button>
-          <button class="filter-btn">Kemahasiswaan</button>
+        <div class="category-filters" id="pub-filters">
+          <!-- Diisi otomatis oleh JavaScript -->
         </div>
         <div class="search-box">
           <i class="fas fa-search"></i>
@@ -213,6 +210,70 @@
 
   <!-- Footer -->
   <div id="footer-placeholder"></div>
+
+  <!-- JavaScript Publikasi Dinamis -->
+  <script>
+    const catConfig = {
+      'berita-terkini': { title: 'BERITA <span>TERKINI</span>', sub: 'Berita dan informasi terbaru dari LLDIKTI Wilayah IV', breadcrumb: 'Berita', badge: 'Berita' },
+      'informasi-publik': { title: 'INFORMASI <span>PUBLIK</span>', sub: 'Pengumuman dan informasi resmi untuk publik', breadcrumb: 'Informasi Publik', badge: 'Informasi' },
+      'kampus-berdampak': { title: 'KAMPUS <span>BERDAMPAK</span>', sub: 'Artikel inovasi, prestasi, dan pengabdian kampus', breadcrumb: 'Kampus Berdampak', badge: 'Kampus Berdampak' },
+      'carita-rencang': { title: 'CARITA <span>RENCANG</span>', sub: 'Kisah dan inspirasi dari Rencang LLDIKTI IV', breadcrumb: 'Carita Rencang', badge: 'Carita Rencang' },
+      'all': { title: 'PUBLIKASI <span>LLDIKTI IV</span>', sub: 'Pusat berita, informasi, dan arsip kegiatan', breadcrumb: 'Publikasi', badge: 'Publikasi' }
+    };
+
+    function initPublikasi() {
+      const urlParams = new URLSearchParams(window.location.search);
+      let cat = urlParams.get('kategori') || 'all';
+      if (!catConfig[cat]) cat = 'all';
+
+      // 1. Update Hero Placeholder (Sebelum shared.js berjalan)
+      const hero = document.getElementById('page-hero-placeholder');
+      if (hero) {
+        hero.setAttribute('data-title', catConfig[cat].title);
+        hero.setAttribute('data-subtitle', catConfig[cat].sub);
+        hero.setAttribute('data-breadcrumb', JSON.stringify([
+          { label: 'Publikasi' },
+          ...(cat !== 'all' ? [{ label: catConfig[cat].breadcrumb }] : [])
+        ]));
+      }
+
+      // 2. Render Filters & Dummies (Saat DOM siap)
+      window.addEventListener('DOMContentLoaded', () => {
+        const filterContainer = document.getElementById('pub-filters');
+        if (filterContainer) {
+          filterContainer.innerHTML = `
+            <button class="filter-btn ${cat === 'all' ? 'active' : ''}" onclick="window.location.href='publikasi.html'">Semua Publikasi</button>
+            <button class="filter-btn ${cat === 'berita-terkini' ? 'active' : ''}" onclick="window.location.href='publikasi.html?kategori=berita-terkini'">Berita Terkini</button>
+            <button class="filter-btn ${cat === 'informasi-publik' ? 'active' : ''}" onclick="window.location.href='publikasi.html?kategori=informasi-publik'">Informasi Publik</button>
+            <button class="filter-btn ${cat === 'kampus-berdampak' ? 'active' : ''}" onclick="window.location.href='publikasi.html?kategori=kampus-berdampak'">Kampus Berdampak</button>
+            <button class="filter-btn ${cat === 'carita-rencang' ? 'active' : ''}" onclick="window.location.href='publikasi.html?kategori=carita-rencang'">Carita Rencang</button>
+          `;
+        }
+
+        // Fake Data Mapping untuk mockup
+        const cards = document.querySelectorAll('.news-card');
+        cards.forEach((card, index) => {
+           const badgeEl = card.querySelector('.news-badge');
+           if (badgeEl) {
+              if (cat === 'all') {
+                 const types = ['Berita', 'Informasi', 'Kampus Berdampak', 'Carita Rencang'];
+                 badgeEl.textContent = types[index % 4];
+                 if(index % 4 === 1) badgeEl.style.background = '#F59E0B';
+                 if(index % 4 === 2) badgeEl.style.background = '#10B981';
+                 if(index % 4 === 3) badgeEl.style.background = '#8B5CF6';
+              } else {
+                 badgeEl.textContent = catConfig[cat].badge;
+                 if(cat === 'informasi-publik') badgeEl.style.background = '#F59E0B';
+                 if(cat === 'kampus-berdampak') badgeEl.style.background = '#10B981';
+                 if(cat === 'carita-rencang') badgeEl.style.background = '#8B5CF6';
+              }
+           }
+        });
+      });
+    }
+
+    initPublikasi();
+  </script>
 
   <!-- JavaScript -->
   <script src="./components/shared.js"></script>

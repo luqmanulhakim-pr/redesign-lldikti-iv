@@ -1,0 +1,79 @@
+.elementor-element-6509a07 {
+  background-color: transparent !important;
+  transition: background-color 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+}
+
+.elementor-element-6509a07 .e-n-menu-title-text,
+.elementor-element-6509a07 .e-n-menu-dropdown-icon i,
+.elementor-element-6509a07 .elementor-icon i.fa-search {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
+  transition: color 0.4s ease-in-out, fill 0.4s ease-in-out, stroke 0.4s ease-in-out;
+}
+
+.elementor-element-6509a07.elementor-sticky--effects {
+  background-color: #ffffff !important;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.elementor-element-6509a07.elementor-sticky--effects .e-n-menu-title-text,
+.elementor-element-6509a07.elementor-sticky--effects .e-n-menu-dropdown-icon i,
+.elementor-element-6509a07.elementor-sticky--effects .elementor-icon i.fa-search {
+  color: #0b2f53 !important;
+  fill: #0b2f53 !important;
+  stroke: #0b2f53 !important;
+}
+
+selector .elementor-icon-list-item a {
+    transition: all 0.3s ease-in-out !important;
+    display: inline-flex;
+}
+
+selector .elementor-icon-list-item a:hover {
+    transform: translateX(8px);
+}
+
+
+selector::after {
+    content: "";
+    position: absolute;
+    top: 100%; 
+    left: calc(50% - 50vw); 
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 15, 0.4);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    
+    z-index: 990;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+
+selector .elementor-widget-n-menu {
+    position: relative;
+    z-index: 999 !important; 
+}
+
+
+selector:has(.e-n-menu-dropdown-icon[aria-expanded="true"])::after,
+selector:has(.e-n-menu-item:hover)::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+selector:has(.e-n-menu-dropdown-icon[aria-expanded="true"]) {
+    background-color: #ffffff !important;
+}
+
+selector:has(.e-n-menu-dropdown-icon[aria-expanded="true"]) .e-n-menu-title-text,
+selector:has(.e-n-menu-dropdown-icon[aria-expanded="true"]) .e-n-menu-dropdown-icon i,
+selector:has(.e-n-menu-dropdown-icon[aria-expanded="true"]) .elementor-icon i.fa-search {
+    color: #0b2f53 !important;
+    fill: #0b2f53 !important;
+    stroke: #0b2f53 !important;
+}
